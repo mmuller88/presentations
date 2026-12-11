@@ -157,152 +157,245 @@
         <p class="text-xs text-slate-500 mt-2">Maßstab unten links (OpenStreetMap) · Luftlinie Venetian ↔ Caesars Forum ~600&nbsp;m</p>
       </section>
 
-      <section id="roter-faden">
-        <h2 class="text-brand text-xl font-bold mb-3">Das Thema: Agentic AI</h2>
-        <p class="text-base text-slate-300 mb-3">AWS-Storyline (Community re:Cap): Was braucht ein Agent in Produktion?</p>
-        <ol class="text-base space-y-2 list-decimal pl-5">
-          <li><strong>Modell</strong> — fähig für Software &amp; Tools</li>
-          <li><strong>Harness</strong> — Laufzeit, Tools, Memory</li>
-          <li><strong>Meaning</strong> — Kontext eures Geschäfts</li>
-          <li><strong>Guardrails</strong> — Regeln, Identität, Sandbox</li>
-          <li><strong>Ops</strong> — Kosten, Risiko, Regressionen</li>
-        </ol>
-      </section>
-
-      <section id="keynote-tokens">
-        <h2 class="text-brand text-lg font-bold mb-2">Keynote · Technical Innovations</h2>
-        <blockquote class="text-base">„Recruit you to a mission: <strong>tasks, not tokens</strong>.“ — Dr. Matt Wood</blockquote>
-        <p class="text-sm text-slate-400 mt-3">Weniger Chat-Spielerei, mehr messbare Arbeitsschritte mit Agenten.</p>
-      </section>
-
-      <section id="keynote-meaning">
-        <h2 class="text-brand text-lg font-bold mb-2">Keynote · Data &amp; AI</h2>
-        <blockquote class="text-base">„Agents don't fail for lack of data. They fail for <strong>lack of meaning</strong>.“ — Swami Sivasubramanian</blockquote>
-        <p class="text-sm text-slate-400 mt-3">→ AWS Context, Quick, Wissensgraph eurer Prozesse.</p>
-      </section>
-
-      <section id="keynote-plan">
-        <h2 class="text-brand text-lg font-bold mb-2">Keynote · Developer</h2>
-        <blockquote class="text-base">„An agent should pick its <strong>plan</strong>, but definitely not its <strong>permissions</strong>.“ — Marc Brooker u. a.</blockquote>
-        <p class="text-sm text-slate-400 mt-3">→ IAM Agent Identity, least privilege bleibt Pflicht.</p>
-      </section>
-
-      <section id="keynote-greenlight">
-        <h2 class="text-brand text-lg font-bold mb-2">Keynote · CEO</h2>
-        <blockquote class="text-base">Mit <strong>AWS Greenlight</strong> Regeln definieren, die Agenten nicht umgehen können — Matt Garman</blockquote>
-        <p class="text-sm text-slate-400 mt-3">Automated reasoning für Grenzen (Preview-Status prüfen).</p>
-      </section>
-
-      <section id="modelle-intro">
-        <h2 class="text-brand text-xl font-bold mb-3">Modelle &amp; Harnesses</h2>
+      <section id="aws-basics">
+        <h2 class="text-brand text-xl font-bold mb-3">AWS in 60 Sekunden</h2>
         <ul class="text-base space-y-2 list-disc pl-5">
-          <li><strong>Amazon Ergo</strong> — Open-Weight für SW-Engineering &amp; Agenten (GA)</li>
-          <li><strong>AgentCore + Ergo</strong> — Harness-Default oder pro Aufruf wechseln</li>
-          <li><strong>Strands</strong> — fertiger OSS-Harness, auch von AgentCore betrieben</li>
-          <li><strong>Claude Managed Agents</strong> — in eurer AWS-Umgebung (Anthropic, AWS-betrieben)</li>
+          <li><strong>AWS</strong> = Amazons Cloud: Rechenleistung, Speicher, Datenbanken, KI zum Mieten — Abrechnung nach Verbrauch</li>
+          <li><strong>Region</strong> = Rechenzentrums-Standort, z. B. Frankfurt oder Irland. Wichtig für DSGVO: wo liegen eure Daten?</li>
+          <li><strong>Amazon Bedrock</strong> = KI-Modelle per Schnittstelle (Claude, Llama, Amazons eigene …), ohne eigene GPUs</li>
+          <li><strong>IAM</strong> = Wer darf was? Rollen und Rechte für Menschen und Programme</li>
         </ul>
-        <p class="text-xs text-slate-500 mt-3">Visuals: AWS Community re:Cap Kit (Agentic AI)</p>
       </section>
 
-      <section id="modelle-bilder" class="recap-visual">
-        <h2 class="text-brand text-lg font-bold mb-2">Recap · Modelle &amp; Harnesses</h2>
-        <div class="recap-grid">
-          <figure>
-            <img src="assets/recap/ergo-model.png" alt="Amazon Ergo — re:Cap Folie" loading="lazy">
-            <p class="caption">Amazon Ergo</p>
-          </figure>
-          <figure>
-            <img src="assets/recap/agentcore-ergo.png" alt="AgentCore Ergo — re:Cap Folie" loading="lazy">
-            <p class="caption">AgentCore + Ergo</p>
-          </figure>
-          <figure>
-            <img src="assets/recap/strands-harness.png" alt="Strands Harness — re:Cap Folie" loading="lazy">
-            <p class="caption">Strands Harness</p>
-          </figure>
-          <figure>
-            <img src="assets/recap/claude-managed-agents.png" alt="Claude Managed Agents — re:Cap Folie" loading="lazy">
-            <p class="caption">Claude Managed Agents</p>
-          </figure>
+      <section id="agent-basics">
+        <h2 class="text-brand text-xl font-bold mb-3">Chatbot vs. Agent</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-base">
+          <div class="bg-surface-light rounded-lg p-3">
+            <p class="font-bold text-slate-100">Chatbot</p>
+            <p class="text-slate-300">Du fragst, er antwortet. Fertig.</p>
+          </div>
+          <div class="bg-surface-light rounded-lg p-3">
+            <p class="font-bold text-brand">Agent</p>
+            <p class="text-slate-300">Bekommt ein Ziel, plant Schritte, nutzt Werkzeuge (Mail, Datenbank, Code), prüft das Ergebnis, macht weiter.</p>
+          </div>
         </div>
+        <p class="text-sm text-slate-400 mt-4"><strong>Harness</strong> = das „Gerüst“ um das Modell: Tools, Gedächtnis, Schleife „denken → handeln → prüfen“. Das Modell ist der Motor, der Harness das Auto.</p>
+      </section>
+
+      <section id="roter-faden">
+        <h2 class="text-brand text-xl font-bold mb-3">Das Thema der Woche: Agenten</h2>
+        <p class="text-base text-slate-300 mb-3">Was braucht ein Agent, damit er im echten Betrieb taugt?</p>
+        <ol class="text-base space-y-2 list-decimal pl-5">
+          <li><strong>Modell</strong> — kann Code und Werkzeuge bedienen</li>
+          <li><strong>Harness</strong> — Laufzeit, Tools, Gedächtnis</li>
+          <li><strong>Bedeutung</strong> — versteht euer Geschäft</li>
+          <li><strong>Leitplanken</strong> — Regeln, Identität, Sandbox</li>
+          <li><strong>Betrieb</strong> — Kosten, Qualität, Risiko im Blick</li>
+        </ol>
+        <p class="text-sm text-slate-400 mt-3">Genau in dieser Reihenfolge gehen wir die Neuheiten durch.</p>
+      </section>
+
+      <section id="keynotes">
+        <h2 class="text-brand text-xl font-bold mb-3">Vier Keynote-Sätze</h2>
+        <ul class="text-base space-y-3 list-none pl-0">
+          <li><blockquote>„Tasks, not tokens.“</blockquote><span class="text-sm text-slate-400">Matt Wood — Agenten an erledigten Aufgaben messen, nicht an Text</span></li>
+          <li><blockquote>„Agents fail for lack of meaning.“</blockquote><span class="text-sm text-slate-400">Swami Sivasubramanian — Daten allein reichen nicht</span></li>
+          <li><blockquote>„Pick its plan, not its permissions.“</blockquote><span class="text-sm text-slate-400">Developer-Keynote — Agent plant, Rechte setzt der Mensch</span></li>
+          <li><blockquote>Regeln, die Agenten nicht umgehen können</blockquote><span class="text-sm text-slate-400">Matt Garman (CEO) — AWS Greenlight</span></li>
+        </ul>
+      </section>
+
+      <section id="sektion-modelle" class="center-slide">
+        <p class="text-brand text-sm uppercase tracking-widest">1 / 5</p>
+        <h2 class="text-3xl font-bold mt-2">Modelle &amp; Harnesses</h2>
+      </section>
+
+      <section id="ergo">
+        <h2 class="text-brand text-xl font-bold mb-1">Amazon Ergo</h2>
+        <p class="text-sm text-slate-400 mb-3">Neues Amazon-Modell auf Bedrock · allgemein verfügbar</p>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li>Spezialisiert auf <strong>Software-Entwicklung</strong> und mehrstufige Agenten-Abläufe: Features bauen, debuggen, alten Code modernisieren</li>
+          <li><strong>Open Weight</strong>: ihr bekommt die Gewichte — anpassen, mit eigenen Daten nachtrainieren, selbst entscheiden wo es läuft</li>
+          <li>Auf Bedrock: Prompts werden <strong>nicht gespeichert</strong> und <strong>nicht zum Training</strong> genutzt; AWS übernimmt Haftung bei Urheberrechtsfragen</li>
+        </ul>
+        <p class="text-sm text-amber-300 mt-3">Achtung EU: Bedrock-Zugriff läuft aktuell über US- bzw. globales Routing.</p>
+      </section>
+
+      <section id="strands">
+        <h2 class="text-brand text-xl font-bold mb-1">Strands Harness</h2>
+        <p class="text-sm text-slate-400 mb-3">Open Source (Apache 2.0) · auf der Bühne gezeigt</p>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li>Ein <strong>fertiger Agent</strong> zum Auspacken: Shell, Dateien, Web, Gedächtnis, Skills, Hilfs-Agenten für Teilaufgaben</li>
+          <li>Eine Zeile Python oder TypeScript — läuft lokal oder in jedem Container</li>
+          <li>Modell frei wählbar: Bedrock, Anthropic, OpenAI, Google, <strong>Ollama (lokal!)</strong></li>
+          <li>Laut Team ~28&nbsp;% günstiger als andere Harnesses bei gleichen Modellen</li>
+        </ul>
+        <p class="text-sm text-slate-400 mt-3"><strong>AgentCore</strong> (AWS-Plattform für Agenten) betreibt Strands jetzt als Dienst — und kann Ergo mitten im Gespräch als Modell einwechseln.</p>
+      </section>
+
+      <section id="claude-agents">
+        <h2 class="text-brand text-xl font-bold mb-1">Claude Managed Agents</h2>
+        <p class="text-sm text-slate-400 mb-3">Preview · keine Zusatzgebühr</p>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li>Anthropics Agenten-Dienst, aber <strong>betrieben von AWS im eigenen AWS-Konto</strong></li>
+          <li>Für lange Aufgaben: planen, Code schreiben und ausführen, Tools aufrufen — z. B. Altsysteme modernisieren</li>
+          <li>Daten bleiben in AWS, Zugriff über IAM, alles protokolliert</li>
+          <li>Bezahlt wird nur Modell-Nutzung + genutzte Ressourcen</li>
+        </ul>
+        <p class="text-sm text-slate-400 mt-3">Warum relevant: Claude-Qualität, aber Compliance-Rahmen der eigenen Cloud.</p>
       </section>
 
       <section id="memory">
-        <h2 class="text-brand text-xl font-bold mb-3">Memory</h2>
+        <h2 class="text-brand text-xl font-bold mb-1">Gedächtnis für Agenten</h2>
+        <p class="text-sm text-slate-400 mb-3">Ohne Memory ist jeder Lauf wie Tag 1 beim neuen Praktikanten</p>
         <ul class="text-base space-y-2 list-disc pl-5">
-          <li><strong>AgentCore Memory</strong> — längere Kurzzeit-Memory, bessere Summaries</li>
-          <li><strong>OpenSearch Memory</strong> — serverless, persistent für Agenten</li>
-          <p class="text-sm text-slate-400 mt-2">Ohne Memory: jeder Lauf wie Tag 1 beim neuen Praktikanten.</p>
+          <li><strong>OpenSearch Memory</strong> (GA, auch Frankfurt): merkt sich Entscheidungen, frühere Gespräche, Vorlieben — ohne den ganzen Verlauf jedes Mal neu ans Modell zu schicken</li>
+          <li>Verdichtet im Hintergrund zu strukturierten Erinnerungen, aktualisiert sie bei neuen Infos</li>
+          <li><strong>AgentCore Memory</strong>: Aufbewahrung jetzt bis <strong>10 Jahre</strong> (Audit/Compliance) + automatische Zusammenfassung pro Sitzung</li>
         </ul>
+        <p class="text-sm text-slate-400 mt-3">Beispiel: Support-Agent erinnert sich Wochen später an den offenen Fall des Kunden.</p>
       </section>
 
-      <section id="context">
-        <h2 class="text-brand text-xl font-bold mb-3">Context fürs Geschäft</h2>
-        <ul class="text-base space-y-2 list-disc pl-5">
-          <li><strong>AWS Context</strong> (GA) — gemeinsames Verständnis, wie euer Business tickt</li>
-          <li><strong>AWS Quick</strong> — kann dieselbe Context-Schicht für Quick-Agenten nutzen</li>
-          <li>Problem: Agent findet Daten, aber „aktiver Kunde“ bedeutet bei euch etwas anderes als im Modell</li>
-        </ul>
-        <p class="text-sm text-slate-400 mt-3">→ Nächste Folie: Kontextgraph</p>
+      <section id="sektion-context" class="center-slide">
+        <p class="text-brand text-sm uppercase tracking-widest">2 / 5</p>
+        <h2 class="text-3xl font-bold mt-2">Bedeutung</h2>
+        <p class="text-slate-300 mt-3">„Agents fail for lack of meaning“</p>
       </section>
 
-      <section id="context-graph" class="recap-visual">
-        <h2 class="text-brand text-lg font-bold mb-2">Kontextgraph — wie das funktioniert</h2>
-        <img src="assets/recap/aws-context-diagram.png" alt="AWS Context Architektur — re:Cap Folie" loading="lazy">
-        <ol class="text-sm md:text-base space-y-1 list-decimal pl-5 mt-2 max-w-4xl">
-          <li><strong>Anbinden:</strong> S3, Redshift, SharePoint, Salesforce, …</li>
-          <li><strong>Graph bauen:</strong> Begriffe, Kennzahlen-Logik, Regeln — eure Definitionen</li>
-          <li><strong>Nutzen:</strong> Agenten fragen per <strong>MCP</strong> (AgentCore, Kiro, Claude Code, …)</li>
-          <li><strong>Governance:</strong> nur was der User sehen darf; Antworten mit Quellen</li>
+      <section id="context-problem">
+        <h2 class="text-brand text-xl font-bold mb-3">Das Problem</h2>
+        <p class="text-base text-slate-300 mb-3">Frage an den Agenten: <em>„Wie viele aktive Kunden haben wir?“</em></p>
+        <ol class="text-base space-y-2 list-decimal pl-5">
+          <li>Agent findet die richtige Tabelle ✅</li>
+          <li>Nimmt die falsche Definition von „aktiv“ ❌ (Login? Kauf in 12 Monaten? Vertrag läuft?)</li>
+          <li>Liefert eine falsche Zahl — <strong>sehr überzeugt</strong></li>
         </ol>
+        <p class="text-sm text-slate-400 mt-3">Und weil Firmen schnell viele Agenten haben, wiederholt sich derselbe Fehler überall.</p>
       </section>
 
-      <section id="trust">
-        <h2 class="text-brand text-xl font-bold mb-3">Trust &amp; Governance</h2>
+      <section id="context-graph">
+        <h2 class="text-brand text-xl font-bold mb-1">AWS Context — der Kontextgraph</h2>
+        <p class="text-sm text-slate-400 mb-3">Allgemein verfügbar · auch Region Irland</p>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-2 text-sm">
+          <div class="bg-surface-light rounded-lg p-2"><p class="font-bold text-brand">1 · Anbinden</p><p class="text-slate-300">S3, Redshift, SharePoint, Salesforce</p></div>
+          <div class="bg-surface-light rounded-lg p-2"><p class="font-bold text-brand">2 · Graph</p><p class="text-slate-300">Was Begriffe bedeuten, wie Kennzahlen berechnet werden, welche Regeln gelten</p></div>
+          <div class="bg-surface-light rounded-lg p-2"><p class="font-bold text-brand">3 · Abfragen</p><p class="text-slate-300">Jeder Agent per MCP: AgentCore, Claude Code, Kiro …</p></div>
+          <div class="bg-surface-light rounded-lg p-2"><p class="font-bold text-brand">4 · Rechte</p><p class="text-slate-300">Agent sieht nur, was der User darf · jede Antwort mit Quelle</p></div>
+        </div>
+        <p class="text-sm text-slate-400 mt-3">Keynote-Demo: richtige Antwort mit <strong>weniger als halb so vielen</strong> Tool-Aufrufen. <strong>MCP</strong> = offener Standard, über den Agenten Werkzeuge anschließen.</p>
+      </section>
+
+      <section id="sektion-trust" class="center-slide">
+        <p class="text-brand text-sm uppercase tracking-widest">3 / 5</p>
+        <h2 class="text-3xl font-bold mt-2">Leitplanken</h2>
+        <p class="text-slate-300 mt-3">Darf der Agent das überhaupt?</p>
+      </section>
+
+      <section id="greenlight">
+        <h2 class="text-brand text-xl font-bold mb-1">AWS Greenlight</h2>
+        <p class="text-sm text-slate-400 mb-3">Preview · Plugin für Claude Code, Codex, Kiro</p>
         <ul class="text-base space-y-2 list-disc pl-5">
-          <li><strong>AWS Greenlight</strong> — Agenten in Grenzen halten (Preview)</li>
-          <li><strong>IAM Agent &amp; Workload Identity</strong> — nachweisbare Identität pro Agent (Preview)</li>
-          <li><strong>Strands Box + Dogwood</strong> — Sandbox für Agenten</li>
-          <li><strong>Agent Registry</strong> — Fleet-View aller Agenten in der Org (GA)</li>
+          <li>Regeln stecken verteilt in Gesetzen, Prozessen und Köpfen — Greenlight <strong>entwirft sie</strong>, ihr prüft</li>
+          <li>Leitet sogar ungeschriebene Regeln aus dem Verhalten des Agenten ab</li>
+          <li>Findet <strong>Lücken und Widersprüche</strong> — auch gefährliche Rechte-Kombinationen</li>
+          <li>Durchsetzung <strong>außerhalb</strong> des Agenten: jede Aktion wird vorher deterministisch geprüft</li>
+        </ul>
+        <p class="text-sm text-slate-400 mt-3">Beispiel: Service-Agent darf Erstattungen auslösen — aber nur nachdem alle Pflichtprüfungen gelaufen sind. Kein „bitte halte dich dran“ im Prompt.</p>
+      </section>
+
+      <section id="identity">
+        <h2 class="text-brand text-xl font-bold mb-1">Agent-Identität &amp; Sandbox</h2>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li><strong>IAM Agent Identity</strong> (Preview): jeder Agent bekommt eine eigene, überprüfbare Identität — im Log steht, <em>welcher</em> Agent was getan hat. Kurzlebige Zugangsdaten, erneuern sich automatisch</li>
+          <li><strong>Strands Box</strong> (Open Source): Agent läuft in einer eigenen Mini-VM; jeder Dateizugriff, Befehl, Web-Aufruf wird gegen eure Policy geprüft. Der Agent hält <strong>keine Passwörter</strong> selbst</li>
+          <li><strong>Fremde Guardrails</strong> (GA): Sicherheits-Checks von Zscaler, SentinelOne, Check Point &amp; Co. direkt einklinken</li>
         </ul>
       </section>
 
-      <section id="bauen">
-        <h2 class="text-brand text-xl font-bold mb-3">Bauen mit Agenten</h2>
+      <section id="registry">
+        <h2 class="text-brand text-xl font-bold mb-1">Agent Registry — Fleet View</h2>
+        <p class="text-sm text-slate-400 mb-3">Allgemein verfügbar</p>
         <ul class="text-base space-y-2 list-disc pl-5">
-          <li><strong>Kiro Crew</strong> — gemeinsamer Agent-Workspace fürs Team</li>
-          <li><strong>AWS Sign-up aus dem Coding-Agent</strong> — Onboarding aus der IDE</li>
-          <li><strong>Project C2</strong> — Concurrency-Bugs finden (invite-only / F&amp;E)</li>
+          <li><strong>Eine Übersicht aller Agenten</strong> im Unternehmen — mit Risiko-Signalen</li>
+          <li>Fehlverhalten? Agent per Klick in <strong>Quarantäne</strong>: Sitzungen beendet, neue blockiert</li>
+          <li>Steuert, welches Team welche Agenten überhaupt finden darf</li>
+        </ul>
+        <p class="text-sm text-slate-400 mt-3">Das Problem dahinter: „Schatten-Agenten“ — wie früher Schatten-IT, nur schneller.</p>
+      </section>
+
+      <section id="sektion-bauen" class="center-slide">
+        <p class="text-brand text-sm uppercase tracking-widest">4 / 5</p>
+        <h2 class="text-3xl font-bold mt-2">Mit Agenten bauen</h2>
+      </section>
+
+      <section id="kiro-crew">
+        <h2 class="text-brand text-xl font-bold mb-1">Kiro Crew fürs Team</h2>
+        <p class="text-sm text-slate-400 mb-3">Kiro = AWS-Coding-Assistent · Crew ist Open Source</p>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li>Ein <strong>gemeinsamer Agent</strong>, der die Arbeitsweise des Teams lernt</li>
+          <li>Geteiltes Gedächtnis, Skills, Zeitpläne, Werkzeuge und Budget</li>
+          <li>Jeder kann ihm Arbeit geben, korrigieren, Ergebnisse prüfen — alles wird der Person zugeordnet</li>
+          <li>Skills sind einfache Dateien, die jeder lesen und ändern kann</li>
+          <li>Nutzbar per Desktop, CLI, Handy, Web, <strong>Slack/Discord</strong></li>
         </ul>
       </section>
 
-      <section id="ops">
-        <h2 class="text-brand text-xl font-bold mb-3">Betrieb &amp; Ops</h2>
+      <section id="signup">
+        <h2 class="text-brand text-xl font-bold mb-3">AWS-Konto direkt aus dem Coding-Agent</h2>
         <ul class="text-base space-y-2 list-disc pl-5">
-          <li><strong>CloudWatch Omni</strong> — Agent-Experimente, SLOs, Regressionen</li>
-          <li><strong>AgentCore Cost Visibility</strong> — Kosten pro Agent/Session (Preview)</li>
-          <li><strong>Ops Agent</strong> — Code-Change-Risiko &amp; Mitigations (GA)</li>
+          <li>Bisher: in Cursor/Claude Code erst manuell Konto anlegen, Zugangsdaten einrichten — Einstiegshürde</li>
+          <li>Jetzt: Browser öffnet sich, Anmeldung, <strong>kurzlebige Zugangsdaten</strong> gehen zurück an den Agenten</li>
+          <li>Erstes Projekt ist vorkonfiguriert — der Agent kann sofort deployen</li>
         </ul>
-        <p class="text-sm text-slate-400 mt-2">KI in Prod = nicht nur Prompt, sondern Monitoring wie bei Microservices.</p>
+        <p class="text-sm text-slate-400 mt-3">Zeigt die Richtung: der Agent wird zum Haupt-Nutzer der Cloud, nicht der Mensch in der Konsole.</p>
+      </section>
+
+      <section id="sektion-ops" class="center-slide">
+        <p class="text-brand text-sm uppercase tracking-widest">5 / 5</p>
+        <h2 class="text-3xl font-bold mt-2">Betrieb</h2>
+        <p class="text-slate-300 mt-3">Was kostet’s, und wird’s schlechter?</p>
+      </section>
+
+      <section id="omni-cost">
+        <h2 class="text-brand text-xl font-bold mb-3">Qualität &amp; Kosten messen</h2>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li><strong>Agent-Experimente</strong> (CloudWatch Omni): neue Agent-Version gegen Testfälle laufen lassen → bestanden/durchgefallen <strong>vor</strong> dem Release</li>
+          <li><strong>Kosten fast in Echtzeit</strong>: pro Agent, Sitzung, Modell — mit Alarm bei Schwellwert (Preview)</li>
+          <li>Bewertungen mit eingebauten Evaluatoren jetzt <strong>10× günstiger</strong></li>
+        </ul>
+        <p class="text-sm text-slate-400 mt-3">Kennt ihr von Software: Tests in der Pipeline. Jetzt auch für Agenten.</p>
+      </section>
+
+      <section id="ops-agent">
+        <h2 class="text-brand text-xl font-bold mb-1">AWS Ops Agent</h2>
+        <p class="text-sm text-slate-400 mb-3">Früher „DevOps Agent“ · allgemein verfügbar</p>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li><strong>Risiko-Check für Code-Änderungen</strong> vor dem Deployment: bricht das Alarme, Rechte, Datenflüsse?</li>
+          <li><strong>Geführte Störungsbehebung</strong>: Agent schlägt Schritte vor, Mensch gibt jede Stufe frei</li>
+          <li>Was er nicht darf, wird zum manuellen Schritt mit fertigem Befehl</li>
+        </ul>
+        <p class="text-sm text-slate-400 mt-3">Muster überall: <strong>Agent schlägt vor, Mensch entscheidet.</strong></p>
       </section>
 
       <section id="fuer-uns">
         <h2 class="text-brand text-xl font-bold mb-3">Was heißt das für uns?</h2>
         <ul class="text-base space-y-2 list-disc pl-5">
-          <li>Pilot: <strong>ein Prozess</strong> mit klarem Erfolgskriterium (tasks, not tokens)</li>
-          <li>Daten &amp; DSGVO: Region, Vertrag, Identität — vor Skalierung klären</li>
-          <li>Mittelstand: Open-Weight (Ergo) + Bedrock hybrid testen</li>
-          <li>Security-Leute: IAM Identity + Registry früh mitdenken</li>
+          <li>Klein anfangen: <strong>ein Prozess</strong>, klares Erfolgskriterium (tasks, not tokens)</li>
+          <li>Eigene Begriffe sauber definieren — das hilft jedem Agenten, egal welcher Anbieter</li>
+          <li>Regeln nicht in den Prompt schreiben, sondern <strong>außerhalb</strong> durchsetzen</li>
+          <li>DSGVO früh klären: Region (Frankfurt/Irland), Vertrag, wer sieht was</li>
+          <li>Ausprobieren ohne AWS: Strands + Ollama lokal</li>
         </ul>
       </section>
 
       <section id="takeaways">
         <h2 class="text-brand text-xl font-bold mb-3">5 Dinge zum Mitnehmen</h2>
         <ol class="text-base space-y-2 list-decimal pl-5">
-          <li>Agenten-Stack = Modell + Harness + Context + Rules + Ops</li>
-          <li>Ergo &amp; AgentCore — AWS setzt auf eigene + OSS Harness (Strands)</li>
-          <li>AWS Context — „Meaning“ als Produkt, nicht nur mehr Embeddings</li>
-          <li>Greenlight &amp; IAM — Governance holt auf (Preview beachten)</li>
-          <li>Community re:Cap Kit nutzen für eigene UG/Meetup-Version</li>
+          <li>Agent = Modell + Harness + Bedeutung + Leitplanken + Betrieb</li>
+          <li>Ergo und Strands: AWS setzt stark auf Open Weight und Open Source</li>
+          <li>AWS Context: Bedeutung wird zum eigenen Produkt</li>
+          <li>Greenlight, Identität, Registry: Governance holt die Agenten ein</li>
+          <li>Vieles ist noch Preview — Status vor Einsatz prüfen</li>
         </ol>
       </section>
 
