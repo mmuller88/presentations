@@ -7,6 +7,7 @@
   <meta name="description" content="Agentic AI: Ergo, AgentCore, Greenlight, AWS Context — 30 Min re:Cap für den KI Stammtisch">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -79,6 +80,45 @@
       .reveal .slides section.photo-slide img { max-height: 62vh; }
       .reveal .slides section.photo-slide p.caption { font-size: 0.9rem !important; }
       .reveal .progress, .reveal .slide-number { font-size: 14px; }
+      .reveal .slides section.recap-visual img { max-height: 36vh; }
+    }
+    .reveal #reinvent-map-root {
+      height: min(46vh, 380px);
+      width: 100%;
+      max-width: 56rem;
+      border-radius: 0.5rem;
+      border: 1px solid #334155;
+      z-index: 1;
+    }
+    .reveal .slides section.recap-visual {
+      padding-top: 0.35rem;
+    }
+    .reveal .slides section.recap-visual img {
+      width: 100%;
+      max-height: 52vh;
+      object-fit: contain;
+      border-radius: 0.35rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+    }
+    .reveal .slides section.recap-visual p.caption {
+      font-size: 0.85rem !important;
+      color: #94a3b8;
+      margin-top: 0.35rem !important;
+    }
+    .reveal .recap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      max-width: 56rem;
+    }
+    .reveal .recap-grid img {
+      max-height: 28vh !important;
+    }
+    @media (max-width: 768px) {
+      .reveal #reinvent-map-root { height: 40vh; }
+      .reveal .recap-grid { grid-template-columns: 1fr; }
+      .reveal .recap-grid img { max-height: 22vh !important; }
     }
   </style>
 </head>
@@ -105,13 +145,16 @@
         </ul>
       </section>
 
-      <section id="orte">
-        <h2 class="text-brand text-xl font-bold mb-3">Campus-Feeling</h2>
-        <ul class="text-base space-y-2 list-disc pl-5">
-          <li>Venetian — Expo &amp; Partner-Stände</li>
-          <li>Palazzo / weitere Hotels — Sessions, Meetings, Skybridges</li>
-          <li>Merksatz: Cloud-Messe = Stadt, nicht ein Saal</li>
+      <section id="campus-map">
+        <h2 class="text-brand text-xl font-bold mb-2">Strip-Campus — Dimensionen</h2>
+        <p class="text-sm text-slate-400 mb-2">Ein Badge, viele Hotels · Expo verteilt · Shuttle &amp; Laufen (~ km, nicht ein Saal)</p>
+        <div id="reinvent-map-root" data-testid="reinvent-campus-map" role="img" aria-label="Karte re:Invent Campus Las Vegas Strip"></div>
+        <ul class="mt-2 text-xs md:text-sm text-slate-400 space-y-0.5">
+          <li><span class="text-brand">★</span> The Venetian — Expo (z. B. Prowler Stand 1420)</li>
+          <li><span class="text-violet-400">●</span> The Palazzo — Skybridge, v. a. Sessions</li>
+          <li><span class="text-amber-400">◆</span> Caesars Forum — weitere Expo-Halle</li>
         </ul>
+        <p class="text-xs text-slate-500 mt-2">Maßstab unten links (OpenStreetMap) · Luftlinie Venetian ↔ Caesars Forum ~600&nbsp;m</p>
       </section>
 
       <section id="roter-faden">
@@ -153,11 +196,34 @@
       <section id="modelle-intro">
         <h2 class="text-brand text-xl font-bold mb-3">Modelle &amp; Harnesses</h2>
         <ul class="text-base space-y-2 list-disc pl-5">
-          <li><strong>Amazon Ergo</strong> — Open-Weight-Modell für SW-Engineering &amp; Agenten (GA)</li>
-          <li><strong>AgentCore + Ergo</strong> — Ergo als Harness-Default oder pro Aufruf</li>
-          <li><strong>Strands Harness</strong> — Open Source, von AgentCore betrieben</li>
-          <li><strong>Claude Managed Agents</strong> — Anthropic-Service, in eurer AWS-Umgebung</li>
+          <li><strong>Amazon Ergo</strong> — Open-Weight für SW-Engineering &amp; Agenten (GA)</li>
+          <li><strong>AgentCore + Ergo</strong> — Harness-Default oder pro Aufruf wechseln</li>
+          <li><strong>Strands</strong> — fertiger OSS-Harness, auch von AgentCore betrieben</li>
+          <li><strong>Claude Managed Agents</strong> — in eurer AWS-Umgebung (Anthropic, AWS-betrieben)</li>
         </ul>
+        <p class="text-xs text-slate-500 mt-3">Visuals: AWS Community re:Cap Kit (Agentic AI)</p>
+      </section>
+
+      <section id="modelle-bilder" class="recap-visual">
+        <h2 class="text-brand text-lg font-bold mb-2">Recap · Modelle &amp; Harnesses</h2>
+        <div class="recap-grid">
+          <figure>
+            <img src="assets/recap/ergo-model.png" alt="Amazon Ergo — re:Cap Folie" loading="lazy">
+            <p class="caption">Amazon Ergo</p>
+          </figure>
+          <figure>
+            <img src="assets/recap/agentcore-ergo.png" alt="AgentCore Ergo — re:Cap Folie" loading="lazy">
+            <p class="caption">AgentCore + Ergo</p>
+          </figure>
+          <figure>
+            <img src="assets/recap/strands-harness.png" alt="Strands Harness — re:Cap Folie" loading="lazy">
+            <p class="caption">Strands Harness</p>
+          </figure>
+          <figure>
+            <img src="assets/recap/claude-managed-agents.png" alt="Claude Managed Agents — re:Cap Folie" loading="lazy">
+            <p class="caption">Claude Managed Agents</p>
+          </figure>
+        </div>
       </section>
 
       <section id="memory">
@@ -172,10 +238,22 @@
       <section id="context">
         <h2 class="text-brand text-xl font-bold mb-3">Context fürs Geschäft</h2>
         <ul class="text-base space-y-2 list-disc pl-5">
-          <li><strong>AWS Context</strong> — Kontextgraph: wie euer Business wirklich funktioniert (GA)</li>
-          <li><strong>AWS Quick + Context</strong> — Enterprise-Kontext in Quick-Agenten</li>
-          <p class="text-sm text-slate-400 mt-3">Antwortet auf „lack of meaning“ — nicht nur mehr PDFs in RAG.</p>
+          <li><strong>AWS Context</strong> (GA) — gemeinsames Verständnis, wie euer Business tickt</li>
+          <li><strong>AWS Quick</strong> — kann dieselbe Context-Schicht für Quick-Agenten nutzen</li>
+          <li>Problem: Agent findet Daten, aber „aktiver Kunde“ bedeutet bei euch etwas anderes als im Modell</li>
         </ul>
+        <p class="text-sm text-slate-400 mt-3">→ Nächste Folie: Kontextgraph</p>
+      </section>
+
+      <section id="context-graph" class="recap-visual">
+        <h2 class="text-brand text-lg font-bold mb-2">Kontextgraph — wie das funktioniert</h2>
+        <img src="assets/recap/aws-context-diagram.png" alt="AWS Context Architektur — re:Cap Folie" loading="lazy">
+        <ol class="text-sm md:text-base space-y-1 list-decimal pl-5 mt-2 max-w-4xl">
+          <li><strong>Anbinden:</strong> S3, Redshift, SharePoint, Salesforce, …</li>
+          <li><strong>Graph bauen:</strong> Begriffe, Kennzahlen-Logik, Regeln — eure Definitionen</li>
+          <li><strong>Nutzen:</strong> Agenten fragen per <strong>MCP</strong> (AgentCore, Kiro, Claude Code, …)</li>
+          <li><strong>Governance:</strong> nur was der User sehen darf; Antworten mit Quellen</li>
+        </ol>
       </section>
 
       <section id="trust">
@@ -254,7 +332,42 @@
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
+    const REINVENT_PINS = [
+      { lat: 36.12117, lon: -115.16965, label: 'The Venetian', sub: 'Expo · Prowler 1420', color: '#06aced' },
+      { lat: 36.12415, lon: -115.16745, label: 'The Palazzo', sub: 'Skybridge · Sessions', color: '#a78bfa' },
+      { lat: 36.11535, lon: -115.17745, label: 'Caesars Forum', sub: 'Expo-Halle', color: '#fbbf24' },
+    ];
+    const googleCampus = 'https://www.google.com/maps/dir/The+Venetian+Las+Vegas/Caesars+Forum+Las+Vegas';
+
+    function pinIcon(color) {
+      return L.divIcon({
+        className: '',
+        html: `<span style="background:${color};width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:block;box-shadow:0 1px 4px rgba(0,0,0,.5);"></span>`,
+        iconSize: [14, 14],
+        iconAnchor: [7, 7],
+      });
+    }
+
+    let reinventMap;
+    function initReinventMap() {
+      const root = document.getElementById('reinvent-map-root');
+      if (!root || reinventMap) return;
+      reinventMap = L.map(root, { scrollWheelZoom: false }).setView([36.1195, -115.172], 15);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap',
+      }).addTo(reinventMap);
+      L.control.scale({ imperial: true, metric: true }).addTo(reinventMap);
+      REINVENT_PINS.forEach((p) => {
+        L.marker([p.lat, p.lon], { icon: pinIcon(p.color) })
+          .addTo(reinventMap)
+          .bindPopup(`<strong>${p.label}</strong><br>${p.sub}`);
+      });
+      reinventMap.fitBounds(L.latLngBounds(REINVENT_PINS.map((p) => [p.lat, p.lon])).pad(0.2));
+    }
+
     const narrow = window.matchMedia('(max-width: 768px)').matches;
     Reveal.initialize({
       hash: true,
@@ -266,6 +379,15 @@
       maxScale: narrow ? 1 : 2.0,
       mobileViewWidth: 768,
     });
+
+    function refreshMapIfCampus(slide) {
+      if (slide?.id === 'campus-map') {
+        initReinventMap();
+        requestAnimationFrame(() => reinventMap?.invalidateSize());
+      }
+    }
+    Reveal.on('ready', (e) => refreshMapIfCampus(e.currentSlide));
+    Reveal.on('slidechanged', (e) => refreshMapIfCampus(e.currentSlide));
   </script>
 </body>
 </html>
