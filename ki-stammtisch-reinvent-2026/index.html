@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AWS re:Invent 2026 — KI-re:Cap · KI Stammtisch</title>
+  <meta name="description" content="Agentic AI: Ergo, AgentCore, Greenlight, AWS Context — 30 Min re:Cap für den KI Stammtisch">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#06aced', dark: '#0891c7' },
+            surface: { DEFAULT: '#0f172a', light: '#1e293b' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .reveal .slides section { box-sizing: border-box; padding: 0.5rem 1rem; text-align: left; }
+    .reveal .slides section.center-slide { text-align: center; }
+    .reveal .slides section.photo-slide { padding: 0; text-align: center; }
+    .reveal .slides section.photo-slide img {
+      max-height: 78vh;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+      border-radius: 0.5rem;
+      border: 1px solid #334155;
+      object-fit: contain;
+    }
+    .reveal .slides section.photo-slide p.caption {
+      font-size: 0.75rem !important;
+      color: #94a3b8;
+      margin-top: 0.5rem !important;
+    }
+    .reveal blockquote {
+      border-left: 4px solid #06aced;
+      padding-left: 1rem;
+      font-style: italic;
+      color: #cbd5e1;
+    }
+    @media (max-width: 768px) {
+      .reveal h1 { font-size: 1.45rem !important; }
+      .reveal h2 { font-size: 1.2rem !important; }
+      .reveal p, .reveal li { font-size: 0.88rem !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-slate-100 antialiased">
+  <div class="reveal">
+    <div class="slides">
+
+      <section id="titel" class="center-slide">
+        <p class="text-brand text-xs md:text-sm font-semibold uppercase tracking-[0.2em]">AI Builder in Lulu · KI Stammtisch</p>
+        <h1 class="text-2xl md:text-4xl font-bold leading-tight mt-2">AWS re:Invent 2026</h1>
+        <p class="text-lg md:text-2xl text-slate-300 mt-2">KI-re:Cap — Agenten, Modelle &amp; Guardrails</p>
+        <p class="text-sm text-slate-300 mt-4">Mi 16.12.2026 · 18:00–21:00 · hybrid · DeveLUP, Ludwigslust</p>
+        <p class="text-sm text-slate-500 mt-2">~30 Min Talk · Deutsch · Community re:Cap Kit (Agentic AI)</p>
+        <p class="text-xs text-slate-500 mt-4">meetup.com/…/events/317746809</p>
+        <p class="text-sm text-slate-500 mt-6">Martin Mueller</p>
+      </section>
+
+      <section id="was-ist">
+        <h2 class="text-brand text-xl font-bold mb-3">Was ist re:Invent?</h2>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li>Größte AWS-Konferenz — eine Woche, ganzer Las-Vegas-Strip-Campus</li>
+          <li>Keynotes, Sessions, Expo (u. a. Venetian) — ein Badge, viel Laufen</li>
+          <li>Mein Bild: erstes Mal, 2 Tage vor Ort (Prowler + DeveLUP-Stand)</li>
+          <li>Heute: <strong>offizielle KI/Agent-News</strong> kompakt — kein Security-Deep-Dive</li>
+        </ul>
+      </section>
+
+      <section id="orte">
+        <h2 class="text-brand text-xl font-bold mb-3">Campus-Feeling</h2>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li>Venetian — Expo &amp; Partner-Stände</li>
+          <li>Palazzo / weitere Hotels — Sessions, Meetings, Skybridges</li>
+          <li>Merksatz: Cloud-Messe = Stadt, nicht ein Saal</li>
+        </ul>
+      </section>
+
+      <section id="roter-faden">
+        <h2 class="text-brand text-xl font-bold mb-3">Das Thema: Agentic AI</h2>
+        <p class="text-base text-slate-300 mb-3">AWS-Storyline (Community re:Cap): Was braucht ein Agent in Produktion?</p>
+        <ol class="text-base space-y-2 list-decimal pl-5">
+          <li><strong>Modell</strong> — fähig für Software &amp; Tools</li>
+          <li><strong>Harness</strong> — Laufzeit, Tools, Memory</li>
+          <li><strong>Meaning</strong> — Kontext eures Geschäfts</li>
+          <li><strong>Guardrails</strong> — Regeln, Identität, Sandbox</li>
+          <li><strong>Ops</strong> — Kosten, Risiko, Regressionen</li>
+        </ol>
+      </section>
+
+      <section id="keynote-tokens">
+        <h2 class="text-brand text-lg font-bold mb-2">Keynote · Technical Innovations</h2>
+        <blockquote class="text-base">„Recruit you to a mission: <strong>tasks, not tokens</strong>.“ — Dr. Matt Wood</blockquote>
+        <p class="text-sm text-slate-400 mt-3">Weniger Chat-Spielerei, mehr messbare Arbeitsschritte mit Agenten.</p>
+      </section>
+
+      <section id="keynote-meaning">
+        <h2 class="text-brand text-lg font-bold mb-2">Keynote · Data &amp; AI</h2>
+        <blockquote class="text-base">„Agents don't fail for lack of data. They fail for <strong>lack of meaning</strong>.“ — Swami Sivasubramanian</blockquote>
+        <p class="text-sm text-slate-400 mt-3">→ AWS Context, Quick, Wissensgraph eurer Prozesse.</p>
+      </section>
+
+      <section id="keynote-plan">
+        <h2 class="text-brand text-lg font-bold mb-2">Keynote · Developer</h2>
+        <blockquote class="text-base">„An agent should pick its <strong>plan</strong>, but definitely not its <strong>permissions</strong>.“ — Marc Brooker u. a.</blockquote>
+        <p class="text-sm text-slate-400 mt-3">→ IAM Agent Identity, least privilege bleibt Pflicht.</p>
+      </section>
+
+      <section id="keynote-greenlight">
+        <h2 class="text-brand text-lg font-bold mb-2">Keynote · CEO</h2>
+        <blockquote class="text-base">Mit <strong>AWS Greenlight</strong> Regeln definieren, die Agenten nicht umgehen können — Matt Garman</blockquote>
+        <p class="text-sm text-slate-400 mt-3">Automated reasoning für Grenzen (Preview-Status prüfen).</p>
+      </section>
+
+      <section id="modelle-intro">
+        <h2 class="text-brand text-xl font-bold mb-3">Modelle &amp; Harnesses</h2>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li><strong>Amazon Ergo</strong> — Open-Weight-Modell für SW-Engineering &amp; Agenten (GA)</li>
+          <li><strong>AgentCore + Ergo</strong> — Ergo als Harness-Default oder pro Aufruf</li>
+          <li><strong>Strands Harness</strong> — Open Source, von AgentCore betrieben</li>
+          <li><strong>Claude Managed Agents</strong> — Anthropic-Service, in eurer AWS-Umgebung</li>
+        </ul>
+      </section>
+
+      <section id="memory">
+        <h2 class="text-brand text-xl font-bold mb-3">Memory</h2>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li><strong>AgentCore Memory</strong> — längere Kurzzeit-Memory, bessere Summaries</li>
+          <li><strong>OpenSearch Memory</strong> — serverless, persistent für Agenten</li>
+          <p class="text-sm text-slate-400 mt-2">Ohne Memory: jeder Lauf wie Tag 1 beim neuen Praktikanten.</p>
+        </ul>
+      </section>
+
+      <section id="context">
+        <h2 class="text-brand text-xl font-bold mb-3">Context fürs Geschäft</h2>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li><strong>AWS Context</strong> — Kontextgraph: wie euer Business wirklich funktioniert (GA)</li>
+          <li><strong>AWS Quick + Context</strong> — Enterprise-Kontext in Quick-Agenten</li>
+          <p class="text-sm text-slate-400 mt-3">Antwortet auf „lack of meaning“ — nicht nur mehr PDFs in RAG.</p>
+        </ul>
+      </section>
+
+      <section id="trust">
+        <h2 class="text-brand text-xl font-bold mb-3">Trust &amp; Governance</h2>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li><strong>AWS Greenlight</strong> — Agenten in Grenzen halten (Preview)</li>
+          <li><strong>IAM Agent &amp; Workload Identity</strong> — nachweisbare Identität pro Agent (Preview)</li>
+          <li><strong>Strands Box + Dogwood</strong> — Sandbox für Agenten</li>
+          <li><strong>Agent Registry</strong> — Fleet-View aller Agenten in der Org (GA)</li>
+        </ul>
+      </section>
+
+      <section id="bauen">
+        <h2 class="text-brand text-xl font-bold mb-3">Bauen mit Agenten</h2>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li><strong>Kiro Crew</strong> — gemeinsamer Agent-Workspace fürs Team</li>
+          <li><strong>AWS Sign-up aus dem Coding-Agent</strong> — Onboarding aus der IDE</li>
+          <li><strong>Project C2</strong> — Concurrency-Bugs finden (invite-only / F&amp;E)</li>
+        </ul>
+      </section>
+
+      <section id="ops">
+        <h2 class="text-brand text-xl font-bold mb-3">Betrieb &amp; Ops</h2>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li><strong>CloudWatch Omni</strong> — Agent-Experimente, SLOs, Regressionen</li>
+          <li><strong>AgentCore Cost Visibility</strong> — Kosten pro Agent/Session (Preview)</li>
+          <li><strong>Ops Agent</strong> — Code-Change-Risiko &amp; Mitigations (GA)</li>
+        </ul>
+        <p class="text-sm text-slate-400 mt-2">KI in Prod = nicht nur Prompt, sondern Monitoring wie bei Microservices.</p>
+      </section>
+
+      <section id="fuer-uns">
+        <h2 class="text-brand text-xl font-bold mb-3">Was heißt das für uns?</h2>
+        <ul class="text-base space-y-2 list-disc pl-5">
+          <li>Pilot: <strong>ein Prozess</strong> mit klarem Erfolgskriterium (tasks, not tokens)</li>
+          <li>Daten &amp; DSGVO: Region, Vertrag, Identität — vor Skalierung klären</li>
+          <li>Mittelstand: Open-Weight (Ergo) + Bedrock hybrid testen</li>
+          <li>Security-Leute: IAM Identity + Registry früh mitdenken</li>
+        </ul>
+      </section>
+
+      <section id="takeaways">
+        <h2 class="text-brand text-xl font-bold mb-3">5 Dinge zum Mitnehmen</h2>
+        <ol class="text-base space-y-2 list-decimal pl-5">
+          <li>Agenten-Stack = Modell + Harness + Context + Rules + Ops</li>
+          <li>Ergo &amp; AgentCore — AWS setzt auf eigene + OSS Harness (Strands)</li>
+          <li>AWS Context — „Meaning“ als Produkt, nicht nur mehr Embeddings</li>
+          <li>Greenlight &amp; IAM — Governance holt auf (Preview beachten)</li>
+          <li>Community re:Cap Kit nutzen für eigene UG/Meetup-Version</li>
+        </ol>
+      </section>
+
+      <section id="quellen" class="center-slide">
+        <h2 class="text-brand text-xl font-bold">Quellen &amp; Tiefgang</h2>
+        <p class="text-sm text-slate-300 mt-4">AWS Community re:Cap Kit · Variante Agentic AI<br>(nicht öffentlich teilen — nur Community)</p>
+        <p class="text-sm text-slate-400 mt-4">Martin: martinmueller.dev/blog/aws-reinvent-2026-first-time-de</p>
+        <p class="text-xs text-slate-500 mt-6">Pulse Survey re:Cap: pulse.amazon/survey/2MSVRLNI</p>
+      </section>
+
+      <section id="foto-booth" class="photo-slide">
+        <img src="assets/Dec_01_reInvent-2026_prowler-booth_01.jpeg" alt="Prowler Stand, Venetian Expo" loading="lazy">
+        <p class="caption">Expo · Partner-Stand (Prowler)</p>
+      </section>
+
+      <section id="foto-expo" class="photo-slide">
+        <img src="assets/Dec_01_reInvent-2026_expo_aisle-1600-elastic-classmethod Large.jpeg" alt="Expo aisle" loading="lazy">
+        <p class="caption">Skala der Expo — ein Gang von vielen</p>
+      </section>
+
+      <section id="fragen" class="center-slide">
+        <h2 class="text-brand text-2xl font-bold">Fragen &amp; Diskussion</h2>
+        <p class="text-slate-300 mt-4">Bedrock vs. lokal · Agenten im Alltag · EU/Compliance</p>
+        <p class="text-sm text-slate-500 mt-8">AI Builder Ludwigslust · DeveLUP</p>
+      </section>
+
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+    });
+  </script>
+</body>
+</html>
