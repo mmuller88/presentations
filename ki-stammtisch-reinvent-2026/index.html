@@ -218,8 +218,8 @@
             <figcaption class="img-source"><strong>Quelle:</strong> <a href="https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg" class="text-brand">Wikimedia Commons</a> · CERN Server 03 · Hirzinger · CC BY-SA 3.0</figcaption>
           </figure>
           <figure>
-            <div id="region-map-root" class="w-full h-56 rounded-lg"></div>
-            <figcaption class="img-source">AWS-Regionen (Auswahl, unvollständig) · <span class="text-brand">●</span> Europa<br><strong>Quelle Karte:</strong> © <a href="https://www.openstreetmap.org/copyright" class="text-brand">OpenStreetMap</a> · Leaflet</figcaption>
+            <img src="assets/aws-global-infrastructure-regions.png" alt="AWS Global Infrastructure Map — Europe-Tab mit Regionsstandorten" class="w-full h-56 object-contain rounded-lg bg-slate-900/40" loading="lazy">
+            <figcaption class="img-source"><strong>40</strong> Geographic Regions · <strong>127</strong> AZs (Stand Dez. 2026) · Tab Europe<br><strong>Quelle:</strong> Screenshot <a href="https://aws.amazon.com/about-aws/global-infrastructure/" class="text-brand">AWS Global Infrastructure</a> · interaktive Regionskarte</figcaption>
           </figure>
         </div>
       </section>
@@ -464,7 +464,11 @@
           <li>Fehlverhalten? Agent per Klick in <strong>Quarantäne</strong>: Sitzungen beendet, neue blockiert</li>
           <li>Steuert, welches Team welche Agenten überhaupt finden darf</li>
         </ul>
-        <p class="text-sm text-slate-400 mt-3">Ziel: keine <strong>Schatten-Agenten</strong> <span class="text-slate-500">(shadow agents)</span> — siehe Folie <a href="#/context-problem" class="text-brand">Das Problem</a> (Schatten-IT erklärt).</p>
+        <div class="bg-surface-light rounded-lg p-3 mt-3 text-sm">
+          <p class="font-bold text-brand mb-1">Schatten-IT &amp; Schatten-Agenten — was ist das?</p>
+          <p class="text-slate-300"><strong>Schatten-IT</strong> <span class="text-slate-400">(shadow IT)</span>: Mitarbeitende nutzen <em>Tools und Cloud ohne OK von IT/Sicherheit</em> — Dropbox, eigenes SaaS, API-Keys. Läuft, aber kein Inventar, keine Verträge, keine saubere Zugriffskontrolle.</p>
+          <p class="text-slate-300 mt-2"><strong>Schatten-Agenten</strong> <span class="text-slate-400">(shadow agents)</span>: dieselbe Idee mit KI — Teams deployen Agenten (Plugins, n8n, eigene Bots) <strong>ohne</strong> dass Security mitregiert. Registry soll das sichtbar machen und stoppen können.</p>
+        </div>
       </section>
 
       <section id="sektion-bauen" class="center-slide">
@@ -552,7 +556,8 @@
           <li><strong>Ergo / Greenlight:</strong> AWS Marketing (<a href="https://aws.amazon.com/products/ergo/" class="text-brand">ergo</a>, <a href="https://aws.amazon.com/greenlight/" class="text-brand">greenlight</a>)</li>
           <li><strong>Prowler Cloud UI:</strong> <a href="https://github.com/prowler-cloud/prowler" class="text-brand">prowler-cloud/prowler</a> · Screenshot <code>findings.jpg</code></li>
           <li><strong>Rechenzentrum:</strong> <a href="https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg" class="text-brand">Wikimedia Commons</a> · CC BY-SA 3.0</li>
-          <li><strong>Karten:</strong> © <a href="https://www.openstreetmap.org/copyright" class="text-brand">OpenStreetMap</a> · Leaflet</li>
+          <li><strong>AWS-Regionen:</strong> Screenshot <a href="https://aws.amazon.com/about-aws/global-infrastructure/" class="text-brand">AWS Global Infrastructure</a> (Dez. 2026)</li>
+          <li><strong>Campus-Karte:</strong> © <a href="https://www.openstreetmap.org/copyright" class="text-brand">OpenStreetMap</a> · Leaflet</li>
         </ul>
         <p class="img-source mt-4">Jedes Bild im Deck hat zusätzlich eine Quellenzeile direkt unter dem Bild.</p>
       </section>
@@ -619,25 +624,6 @@
       reinventMap.fitBounds(L.latLngBounds(REINVENT_PINS.map((p) => [p.lat, p.lon])).pad(0.2));
     }
 
-    const AWS_REGIONS = [
-      ['Frankfurt', 50.11, 8.68, 1], ['Irland', 53.35, -6.26, 1], ['London', 51.5, -0.12, 1], ['Paris', 48.86, 2.35, 1],
-      ['Stockholm', 59.33, 18.07, 1], ['Mailand', 45.46, 9.19, 1], ['Zürich', 47.37, 8.54, 1], ['Spanien', 41.65, -0.88, 1],
-      ['N. Virginia', 38.9, -77.4, 0], ['Ohio', 40.0, -83.0, 0], ['Oregon', 45.5, -122.7, 0], ['Kanada', 45.5, -73.6, 0],
-      ['São Paulo', -23.55, -46.63, 0], ['Mumbai', 19.07, 72.88, 0], ['Singapur', 1.35, 103.82, 0], ['Tokio', 35.68, 139.69, 0],
-      ['Sydney', -33.87, 151.21, 0], ['Bahrain', 26.07, 50.55, 0], ['Kapstadt', -33.92, 18.42, 0], ['Seoul', 37.57, 126.98, 0],
-    ];
-    let regionMap;
-    function initRegionMap() {
-      const root = document.getElementById('region-map-root');
-      if (!root || regionMap) return;
-      regionMap = L.map(root, { scrollWheelZoom: false, worldCopyJump: true }).setView([30, 10], 1);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 8, attribution: '&copy; OpenStreetMap' }).addTo(regionMap);
-      L.control.scale({ metric: true, imperial: false }).addTo(regionMap);
-      AWS_REGIONS.forEach(([name, lat, lon, eu]) => {
-        L.marker([lat, lon], { icon: pinIcon(eu ? '#06aced' : '#fbbf24') }).addTo(regionMap).bindPopup(`<strong>${name}</strong>`);
-      });
-    }
-
     const narrow = window.matchMedia('(max-width: 768px)').matches;
     Reveal.initialize({
       hash: true,
@@ -654,10 +640,6 @@
     });
 
     function refreshMapIfCampus(slide) {
-      if (slide?.id === 'aws-basics') {
-        initRegionMap();
-        requestAnimationFrame(() => regionMap?.invalidateSize());
-      }
       if (slide?.id === 'campus-map') {
         initReinventMap();
         requestAnimationFrame(() => reinventMap?.invalidateSize());
