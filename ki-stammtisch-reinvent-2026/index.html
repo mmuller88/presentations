@@ -143,14 +143,10 @@
           <li>Mein Bild: erstes Mal, 2 Tage vor Ort (Prowler + DeveLUP-Stand)</li>
           <li>Heute: <strong>offizielle KI/Agent-News</strong> kompakt — kein Security-Deep-Dive</li>
         </ul>
-        <div class="grid grid-cols-2 gap-3 mt-4">
+        <div class="mt-4 max-w-md">
           <figure>
             <img src="assets/blog-title.jpg" alt="Prowler-Stand re:Invent 2026 — Titelbild Blogpost" class="w-full h-48 object-cover rounded-lg" loading="lazy">
             <figcaption class="text-xs text-slate-400 mt-1">Ausführlicher Blogpost: <a href="https://martinmueller.dev/blog/aws-reinvent-2026-first-time-de" class="text-brand">martinmueller.dev/blog/aws-reinvent-2026-first-time-de</a></figcaption>
-          </figure>
-          <figure>
-            <img src="assets/datacenter.jpg" alt="Serverraum im Rechenzentrum" class="w-full h-48 object-cover rounded-lg" loading="lazy">
-            <figcaption class="text-xs text-slate-400 mt-1">So sieht „die Cloud“ aus: Rechenzentrum (Foto: Hirzinger, CC BY-SA 3.0)</figcaption>
           </figure>
         </div>
       </section>
@@ -187,6 +183,16 @@
           <li><strong>Amazon Bedrock</strong> = KI-Modelle per Schnittstelle (Claude, Llama, Amazons eigene …), ohne eigene GPUs</li>
           <li><strong>IAM</strong> = Wer darf was? Rollen und Rechte für Menschen und Programme</li>
         </ul>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+          <figure>
+            <img src="assets/datacenter.jpg" alt="Serverraum im Rechenzentrum" class="w-full h-56 object-cover rounded-lg" loading="lazy">
+            <figcaption class="text-xs text-slate-400 mt-1">So sieht „die Cloud“ aus: Rechenzentrum (Foto: Hirzinger, CC BY-SA 3.0)</figcaption>
+          </figure>
+          <figure>
+            <div id="region-map-root" class="w-full h-56 rounded-lg"></div>
+            <figcaption class="text-xs text-slate-400 mt-1">AWS-Regionen (Auswahl) · <span class="text-brand">●</span> Europa: Frankfurt, Irland, Stockholm, Paris, Mailand, Zürich …</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="agent-basics">
@@ -217,14 +223,73 @@
         <p class="text-sm text-slate-400 mt-3">Genau in dieser Reihenfolge gehen wir die Neuheiten durch.</p>
       </section>
 
-      <section id="keynotes">
+      <section id="keynotes" class="center-slide">
         <h2 class="text-brand text-xl font-bold mb-3">Vier Keynote-Sätze</h2>
-        <ul class="text-base space-y-3 list-none pl-0">
-          <li><blockquote>„Tasks, not tokens.“</blockquote><span class="text-sm text-slate-400">Matt Wood — Agenten an erledigten Aufgaben messen, nicht an Text</span></li>
-          <li><blockquote>„Agents fail for lack of meaning.“</blockquote><span class="text-sm text-slate-400">Swami Sivasubramanian — Daten allein reichen nicht</span></li>
-          <li><blockquote>„Pick its plan, not its permissions.“</blockquote><span class="text-sm text-slate-400">Developer-Keynote — Agent plant, Rechte setzt der Mensch</span></li>
-          <li><blockquote>Regeln, die Agenten nicht umgehen können</blockquote><span class="text-sm text-slate-400">Matt Garman (CEO) — AWS Greenlight</span></li>
-        </ul>
+        <p class="text-base">Vier Keynotes, ein Thema: <strong>Agenten</strong> — was sie können, was ihnen fehlt und wie man sie im Griff behält.</p>
+      </section>
+
+      <section id="keynote-wood">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-start">
+          <img src="assets/keynote-16.jpg" alt="Dr. Matt Wood, Chief AI &amp; Technology Officer" class="md:col-span-2 w-full h-48 md:h-80 object-cover rounded-lg" loading="lazy">
+          <div class="md:col-span-3">
+            <blockquote class="text-xl font-bold text-brand">„Tasks, not tokens.“</blockquote>
+            <p class="text-sm text-slate-400 mb-2">Dr. Matt Wood, Chief AI &amp; Technology Officer · Technical Innovations Keynote, 3.12.</p>
+            <ul class="text-base space-y-2 list-disc pl-5">
+              <li>Bisher: Modelle nach <em>einer</em> Antwort bewerten — Intelligenz, Tempo, Preis pro Token</li>
+              <li>Agenten planen, nutzen Tools, testen und versuchen es erneut → zählt nur: <strong>Aufgabe erledigt? Wie schnell? Was hat es gekostet?</strong></li>
+              <li>Beleg: Amazon Ergo erledigte Aufgaben 3,5× schneller und für 1/10 der Kosten von Opus 5.5 (AWS-eigene Tests)</li>
+              <li>Für uns: Agenten am Ergebnis messen, nicht an Token-Preisen</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="keynote-swami">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-start">
+          <img src="assets/keynote-18.jpg" alt="Dr. Swami Sivasubramanian, VP Agentic AI" class="md:col-span-2 w-full h-48 md:h-80 object-cover rounded-lg" loading="lazy">
+          <div class="md:col-span-3">
+            <blockquote class="text-xl font-bold text-brand">„Agents don’t fail for lack of data. They fail for lack of meaning.“</blockquote>
+            <p class="text-sm text-slate-400 mb-2">Dr. Swami Sivasubramanian, VP Agentic AI · Data &amp; AI Keynote, 2.12.</p>
+            <ul class="text-base space-y-2 list-disc pl-5">
+              <li>Modelle kennen eure <em>Branche</em>, aber nicht euer <em>Unternehmen</em></li>
+              <li>Beispiel: Agent sucht „aktive Kunden“, findet die richtige Tabelle — nimmt die falsche Definition von „aktiv“ und liefert selbstbewusst eine falsche Zahl</li>
+              <li>Agenten vermehren sich schneller, als man sie anlernen kann → derselbe Fehler in jedem Agenten</li>
+              <li>Antwort: <strong>AWS Context</strong> — in der Demo richtige Antwort mit weniger als halb so vielen Tool-Aufrufen</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="keynote-neha">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-start">
+          <img src="assets/keynote-20.jpg" alt="Neha Rungta, Director Applied Sciences" class="md:col-span-2 w-full h-48 md:h-80 object-cover rounded-lg" loading="lazy">
+          <div class="md:col-span-3">
+            <blockquote class="text-xl font-bold text-brand">„An agent should pick its plan, but definitely not its permissions.“</blockquote>
+            <p class="text-sm text-slate-400 mb-2">Neha Rungta, Director Applied Sciences · Developer Keynote, 30.11.</p>
+            <ul class="text-base space-y-2 list-disc pl-5">
+              <li>Beispiel: Finanz-Agent erstellt den monatlichen Spesenbericht</li>
+              <li>Er muss Rechnungen <em>lesen</em> — nicht ändern, keine Gehälter sehen</li>
+              <li>Das System drumherum vergibt kurzlebige Zugangsdaten, nur für diese eine Aufgabe — außerhalb von Prompt und Code</li>
+              <li>Der Agent darf um Zugriff bitten, aber seine Rechte nicht selbst ändern. Leitsatz: „Trust the boundaries, not the agents“</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="keynote-garman">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-start">
+          <img src="assets/keynote-14.jpg" alt="Matt Garman, CEO von AWS" class="md:col-span-2 w-full h-48 md:h-80 object-cover rounded-lg" loading="lazy">
+          <div class="md:col-span-3">
+            <blockquote class="text-xl font-bold text-brand">„With AWS Greenlight, you can define and enforce rules that your agents can’t work their way around.“</blockquote>
+            <p class="text-sm text-slate-400 mb-2">Matt Garman, CEO von AWS · CEO Keynote, 1.12.</p>
+            <ul class="text-base space-y-2 list-disc pl-5">
+              <li>Rechnung: 99,9 % richtig pro Schritt × 1.000 Schritte = nur ~35 % Erfolg</li>
+              <li>Jeden Schritt vom Menschen freigeben lassen behebt Fehler — kostet aber das Tempo</li>
+              <li><strong>Greenlight</strong> (Preview): prüft eure Regeln per automatischem Beweis auf Lücken und Widersprüche, setzt sie <em>außerhalb</em> des Agenten durch</li>
+              <li>Praxis: Delta Air Lines (Umbuchungen), ServiceNow bringt es zu 500+ Unternehmen</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section id="sektion-modelle" class="center-slide">
@@ -483,6 +548,25 @@
       reinventMap.fitBounds(L.latLngBounds(REINVENT_PINS.map((p) => [p.lat, p.lon])).pad(0.2));
     }
 
+    const AWS_REGIONS = [
+      ['Frankfurt', 50.11, 8.68, 1], ['Irland', 53.35, -6.26, 1], ['London', 51.5, -0.12, 1], ['Paris', 48.86, 2.35, 1],
+      ['Stockholm', 59.33, 18.07, 1], ['Mailand', 45.46, 9.19, 1], ['Zürich', 47.37, 8.54, 1], ['Spanien', 41.65, -0.88, 1],
+      ['N. Virginia', 38.9, -77.4, 0], ['Ohio', 40.0, -83.0, 0], ['Oregon', 45.5, -122.7, 0], ['Kanada', 45.5, -73.6, 0],
+      ['São Paulo', -23.55, -46.63, 0], ['Mumbai', 19.07, 72.88, 0], ['Singapur', 1.35, 103.82, 0], ['Tokio', 35.68, 139.69, 0],
+      ['Sydney', -33.87, 151.21, 0], ['Bahrain', 26.07, 50.55, 0], ['Kapstadt', -33.92, 18.42, 0], ['Seoul', 37.57, 126.98, 0],
+    ];
+    let regionMap;
+    function initRegionMap() {
+      const root = document.getElementById('region-map-root');
+      if (!root || regionMap) return;
+      regionMap = L.map(root, { scrollWheelZoom: false, worldCopyJump: true }).setView([30, 10], 1);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 8, attribution: '&copy; OpenStreetMap' }).addTo(regionMap);
+      L.control.scale({ metric: true, imperial: false }).addTo(regionMap);
+      AWS_REGIONS.forEach(([name, lat, lon, eu]) => {
+        L.marker([lat, lon], { icon: pinIcon(eu ? '#06aced' : '#fbbf24') }).addTo(regionMap).bindPopup(`<strong>${name}</strong>`);
+      });
+    }
+
     const narrow = window.matchMedia('(max-width: 768px)').matches;
     Reveal.initialize({
       hash: true,
@@ -496,6 +580,10 @@
     });
 
     function refreshMapIfCampus(slide) {
+      if (slide?.id === 'aws-basics') {
+        initRegionMap();
+        requestAnimationFrame(() => regionMap?.invalidateSize());
+      }
       if (slide?.id === 'campus-map') {
         initReinventMap();
         requestAnimationFrame(() => reinventMap?.invalidateSize());
