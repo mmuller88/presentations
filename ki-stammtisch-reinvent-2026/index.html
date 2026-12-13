@@ -179,10 +179,17 @@
           <li>Mappt Befunde auf <strong>Compliance</strong>: CIS, ISO 27001, SOC 2, NIS2, DSGVO</li>
           <li>CLI oder Web-App mit Dashboard; <strong>Lighthouse AI</strong> erklärt Befunde und schlägt Fixes vor</li>
         </ul>
-        <figure class="mt-3">
-          <img src="assets/prowler-cloud-findings.jpg" alt="Prowler Cloud — Findings-Dashboard" class="w-full rounded-lg" loading="lazy">
+        <p class="text-sm text-slate-400 mt-3">→ Nächste Folie: <strong>Prowler Cloud UI</strong> (Screenshot). Danach geht’s mit Campus-Karte &amp; AWS-Basics in den <strong>KI-Agenten-re:Cap</strong>.</p>
+      </section>
+
+      <section id="prowler-ui" class="scroll-slide">
+        <h2 class="text-brand text-xl font-bold mb-2">Prowler Cloud — Findings</h2>
+        <p class="text-sm text-slate-400 mb-2">Das Dashboard-Bild liegt auf <em>dieser</em> Folie (<code>#prowler-ui</code>) — nicht auf den AWS-KI-Folien danach.</p>
+        <figure>
+          <img src="assets/prowler-cloud-findings.jpg?v=2" alt="Prowler Cloud — Findings-Dashboard" class="w-full rounded-lg" loading="lazy">
           <figcaption class="img-source"><strong>Quelle:</strong> Prowler Cloud UI · <a href="https://github.com/prowler-cloud/prowler/blob/master/dashboard/assets/images/cloud/screenshots/findings.jpg" class="text-brand">findings.jpg</a> · <a href="https://prowler.com/prowler-cloud/" class="text-brand">prowler.com/prowler-cloud</a></figcaption>
         </figure>
+        <p class="slide-nav-hint md:hidden"><strong>iPhone:</strong> In der Folie nach unten scrollen = Rest vom Screenshot. <strong>Nächste Folie</strong> = am linken/rechten Bildschirmrand wischen (nicht nur nach unten scrollen).</p>
       </section>
 
       <section id="campus-map">
@@ -236,11 +243,11 @@
         <h2 class="text-brand text-xl font-bold mb-3">Das Thema der Woche: Agenten</h2>
         <p class="text-base text-slate-300 mb-3">Was braucht ein Agent, damit er im echten Betrieb taugt?</p>
         <ol class="text-base space-y-2 list-decimal pl-5">
-          <li><strong>Modell</strong> — kann Code und Werkzeuge bedienen</li>
-          <li><strong>Harness</strong> — Laufzeit, Tools, Gedächtnis</li>
-          <li><strong>Bedeutung</strong> — versteht euer Geschäft</li>
-          <li><strong>Leitplanken</strong> — Regeln, Identität, Sandbox</li>
-          <li><strong>Betrieb</strong> — Kosten, Qualität, Risiko im Blick</li>
+          <li><strong>Modell</strong> <span class="text-slate-400">(model)</span> — kann Code und Werkzeuge bedienen</li>
+          <li><strong>Harness</strong> <span class="text-slate-400">(agent harness)</span> — Laufzeit, Tools, Gedächtnis</li>
+          <li><strong>Bedeutung</strong> <span class="text-slate-400">(meaning / business context)</span> — versteht euer Geschäft</li>
+          <li><strong>Leitplanken</strong> <span class="text-slate-400">(guardrails)</span> — Regeln, Identität, Sandbox</li>
+          <li><strong>Betrieb</strong> <span class="text-slate-400">(operations)</span> — Kosten, Qualität, Risiko im Blick</li>
         </ol>
         <p class="text-sm text-slate-400 mt-3">Genau in dieser Reihenfolge gehen wir die Neuheiten durch.</p>
       </section>
@@ -329,6 +336,7 @@
       <section id="sektion-modelle" class="center-slide">
         <p class="text-brand text-sm uppercase tracking-widest">1 / 5</p>
         <h2 class="text-3xl font-bold mt-2">Modelle &amp; Harnesses</h2>
+        <p class="text-slate-400 text-sm mt-2">1 · Modell (model) + Harness (agent harness)</p>
       </section>
 
       <section id="ergo">
@@ -384,6 +392,7 @@
       <section id="sektion-context" class="center-slide">
         <p class="text-brand text-sm uppercase tracking-widest">2 / 5</p>
         <h2 class="text-3xl font-bold mt-2">Bedeutung</h2>
+        <p class="text-slate-400 text-sm mt-2">2 · Meaning / business context</p>
         <p class="text-slate-300 mt-3">„Agents fail for lack of meaning“</p>
       </section>
 
@@ -396,6 +405,12 @@
           <li>Liefert eine falsche Zahl — <strong>sehr überzeugt</strong></li>
         </ol>
         <p class="text-sm text-slate-400 mt-3">Und weil Firmen schnell viele Agenten haben, wiederholt sich derselbe Fehler überall.</p>
+        <div class="bg-surface-light rounded-lg p-3 mt-3 text-sm">
+          <p class="font-bold text-brand mb-1">Schatten-IT &amp; Schatten-Agenten — was ist das?</p>
+          <p class="text-slate-300"><strong>Schatten-IT</strong> <span class="text-slate-400">(shadow IT)</span>: Mitarbeitende nutzen <em>Tools und Cloud-Dienste ohne OK von IT/Sicherheit</em> — Excel auf privater Dropbox, „schnell mal“ ein SaaS-Konto, eigene API-Keys. Läuft, aber niemand hat Inventar, Verträge oder Zugriffskontrolle im Blick.</p>
+          <p class="text-slate-300 mt-2"><strong>Schatten-Agenten</strong> <span class="text-slate-400">(shadow agents)</span>: dieselbe Idee mit KI — Teams bauen oder kaufen Agenten (Copilot-Plugin, n8n, eigener Bedrock-Bot), <strong>ohne</strong> dass Security/Compliance mitregiert. Jeder Agent hat andere Daten, Prompts und Rechte → derselbe Definitionsfehler oder Datenleck vervielfacht sich.</p>
+          <p class="text-slate-400 mt-2">Darum braucht ihr später <strong>Meaning</strong> (gemeinsame Begriffe) und <strong>Guardrails</strong> (Registry, Greenlight) — nicht nur „noch ein Chatbot“.</p>
+        </div>
       </section>
 
       <section id="context-graph">
@@ -413,6 +428,7 @@
       <section id="sektion-trust" class="center-slide">
         <p class="text-brand text-sm uppercase tracking-widest">3 / 5</p>
         <h2 class="text-3xl font-bold mt-2">Leitplanken</h2>
+        <p class="text-slate-400 text-sm mt-2">3 · Guardrails</p>
         <p class="text-slate-300 mt-3">Darf der Agent das überhaupt?</p>
       </section>
 
@@ -453,7 +469,7 @@
           <li>Fehlverhalten? Agent per Klick in <strong>Quarantäne</strong>: Sitzungen beendet, neue blockiert</li>
           <li>Steuert, welches Team welche Agenten überhaupt finden darf</li>
         </ul>
-        <p class="text-sm text-slate-400 mt-3">Das Problem dahinter: „Schatten-Agenten“ — wie früher Schatten-IT, nur schneller.</p>
+        <p class="text-sm text-slate-400 mt-3">Ziel: keine <strong>Schatten-Agenten</strong> <span class="text-slate-500">(shadow agents)</span> — siehe Folie <a href="#/context-problem" class="text-brand">Das Problem</a> (Schatten-IT erklärt).</p>
       </section>
 
       <section id="sektion-bauen" class="center-slide">
@@ -486,6 +502,7 @@
       <section id="sektion-ops" class="center-slide">
         <p class="text-brand text-sm uppercase tracking-widest">5 / 5</p>
         <h2 class="text-3xl font-bold mt-2">Betrieb</h2>
+        <p class="text-slate-400 text-sm mt-2">5 · Operations</p>
         <p class="text-slate-300 mt-3">Was kostet’s, und wird’s schlechter?</p>
       </section>
 
@@ -524,7 +541,7 @@
       <section id="takeaways">
         <h2 class="text-brand text-xl font-bold mb-3">5 Dinge zum Mitnehmen</h2>
         <ol class="text-base space-y-2 list-decimal pl-5">
-          <li>Agent = Modell + Harness + Bedeutung + Leitplanken + Betrieb</li>
+          <li>Agent = Modell (model) + Harness + Bedeutung (meaning) + Leitplanken (guardrails) + Betrieb (operations)</li>
           <li>Ergo und Strands: AWS setzt stark auf Open Weight und Open Source</li>
           <li>AWS Context: Bedeutung wird zum eigenen Produkt</li>
           <li>Greenlight, Identität, Registry: Governance holt die Agenten ein</li>
@@ -636,6 +653,9 @@
       minScale: narrow ? 1 : 0.2,
       maxScale: narrow ? 1 : 2.0,
       mobileViewWidth: 768,
+      touch: true,
+      keyboard: true,
+      navigationMode: 'default',
     });
 
     function refreshMapIfCampus(slide) {
