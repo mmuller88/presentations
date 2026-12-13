@@ -115,6 +115,13 @@
     .reveal .recap-grid img {
       max-height: 28vh !important;
     }
+    .reveal figcaption.img-source,
+    .reveal p.img-source {
+      font-size: 0.72rem !important;
+      color: #64748b;
+      margin-top: 0.35rem !important;
+      line-height: 1.35;
+    }
     @media (max-width: 768px) {
       .reveal #reinvent-map-root { height: 40vh; }
       .reveal .recap-grid { grid-template-columns: 1fr; }
@@ -146,7 +153,7 @@
         <div class="mt-4 max-w-md">
           <figure>
             <img src="assets/blog-title.jpg" alt="Prowler-Stand re:Invent 2026 — Titelbild Blogpost" class="w-full h-48 object-cover rounded-lg" loading="lazy">
-            <figcaption class="text-xs text-slate-400 mt-1">Ausführlicher Blogpost: <a href="https://martinmueller.dev/blog/aws-reinvent-2026-first-time-de" class="text-brand">martinmueller.dev/blog/aws-reinvent-2026-first-time-de</a><br>Quelle Foto: Martin Müller · re:Invent 2026</figcaption>
+            <figcaption class="img-source">Ausführlicher Blogpost: <a href="https://martinmueller.dev/blog/aws-reinvent-2026-first-time-de" class="text-brand">martinmueller.dev/blog/aws-reinvent-2026-first-time-de</a><br><strong>Quelle Foto:</strong> Martin Müller · re:Invent 2026 · Venetian Expo</figcaption>
           </figure>
         </div>
       </section>
@@ -161,7 +168,7 @@
         </ul>
         <figure class="mt-3">
           <img src="assets/prowler-overview.png" alt="Prowler Dashboard: Findings nach Severity und Status" class="w-full rounded-lg" loading="lazy">
-          <figcaption class="text-xs text-slate-400 mt-1">Quelle: Prowler-Doku (<a href="https://github.com/prowler-cloud/prowler" class="text-brand">prowler-cloud/prowler</a>) · prowler.com</figcaption>
+          <figcaption class="img-source"><strong>Quelle:</strong> Prowler-Doku · <a href="https://github.com/prowler-cloud/prowler/blob/master/docs/getting-started/products/img/overview.png" class="text-brand">overview.png</a> · <a href="https://prowler.com" class="text-brand">prowler.com</a></figcaption>
         </figure>
       </section>
 
@@ -174,7 +181,7 @@
           <li><span class="text-violet-400">●</span> The Palazzo — Skybridge, v. a. Sessions</li>
           <li><span class="text-amber-400">◆</span> Caesars Forum — weitere Expo-Halle</li>
         </ul>
-        <p class="text-xs text-slate-500 mt-2">Maßstab unten links (OpenStreetMap) · Luftlinie Venetian ↔ Caesars Forum ~600&nbsp;m</p>
+        <p class="img-source mt-2"><strong>Quelle Karte:</strong> © <a href="https://www.openstreetmap.org/copyright" class="text-brand">OpenStreetMap</a> · Pin-Labels Meetup/re:Invent-Infos · Luftlinie Venetian ↔ Caesars ~600&nbsp;m</p>
       </section>
 
       <section id="aws-basics">
@@ -188,11 +195,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
           <figure>
             <img src="assets/datacenter.jpg" alt="Serverraum im Rechenzentrum" class="w-full h-56 object-cover rounded-lg" loading="lazy">
-            <figcaption class="text-xs text-slate-400 mt-1">So sieht „die Cloud“ aus: Rechenzentrum (Foto: Hirzinger, CC BY-SA 3.0)</figcaption>
+            <figcaption class="img-source"><strong>Quelle:</strong> <a href="https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg" class="text-brand">Wikimedia Commons</a> · CERN Server 03 · Hirzinger · CC BY-SA 3.0</figcaption>
           </figure>
           <figure>
             <div id="region-map-root" class="w-full h-56 rounded-lg"></div>
-            <figcaption class="text-xs text-slate-400 mt-1">AWS-Regionen (Auswahl, unvollständig) · <span class="text-brand">●</span> Europa · Quelle Karte: © OpenStreetMap</figcaption>
+            <figcaption class="img-source">AWS-Regionen (Auswahl, unvollständig) · <span class="text-brand">●</span> Europa<br><strong>Quelle Karte:</strong> © <a href="https://www.openstreetmap.org/copyright" class="text-brand">OpenStreetMap</a> · Leaflet</figcaption>
           </figure>
         </div>
       </section>
@@ -234,7 +241,7 @@
         <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-start">
           <figure class="md:col-span-2">
             <img src="assets/keynote-16.jpg" alt="Dr. Matt Wood, Chief AI &amp; Technology Officer" class="w-full h-48 md:h-80 object-cover rounded-lg" loading="lazy">
-            <figcaption class="text-xs text-slate-500 mt-1">Quelle Bild: AWS re:Invent 2026 Community Recap Kit (Agentic AI)</figcaption>
+            <figcaption class="img-source"><strong>Quelle:</strong> Frame Technical Innovations Keynote · AWS re:Invent 2026 Community Recap Kit (Agentic AI)</figcaption>
           </figure>
           <div class="md:col-span-3">
             <blockquote class="text-xl font-bold text-brand">„Tasks, not tokens.“</blockquote>
@@ -253,7 +260,7 @@
         <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-start">
           <figure class="md:col-span-2">
             <img src="assets/keynote-18.jpg" alt="Dr. Swami Sivasubramanian, VP Agentic AI" class="w-full h-48 md:h-80 object-cover rounded-lg" loading="lazy">
-            <figcaption class="text-xs text-slate-500 mt-1">Quelle Bild: AWS re:Invent 2026 Community Recap Kit (Agentic AI)</figcaption>
+            <figcaption class="img-source"><strong>Quelle:</strong> Frame Data &amp; AI Keynote · AWS re:Invent 2026 Community Recap Kit (Agentic AI)</figcaption>
           </figure>
           <div class="md:col-span-3">
             <blockquote class="text-xl font-bold text-brand">„Agents don’t fail for lack of data. They fail for lack of meaning.“</blockquote>
@@ -272,7 +279,7 @@
         <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-start">
           <figure class="md:col-span-2">
             <img src="assets/keynote-20.jpg" alt="Neha Rungta, Director Applied Sciences" class="w-full h-48 md:h-80 object-cover rounded-lg" loading="lazy">
-            <figcaption class="text-xs text-slate-500 mt-1">Quelle Bild: AWS re:Invent 2026 Community Recap Kit (Agentic AI)</figcaption>
+            <figcaption class="img-source"><strong>Quelle:</strong> Frame Developer Keynote · AWS re:Invent 2026 Community Recap Kit (Agentic AI)</figcaption>
           </figure>
           <div class="md:col-span-3">
             <blockquote class="text-xl font-bold text-brand">„An agent should pick its plan, but definitely not its permissions.“</blockquote>
@@ -291,7 +298,7 @@
         <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-start">
           <figure class="md:col-span-2">
             <img src="assets/keynote-14.jpg" alt="Matt Garman, CEO von AWS" class="w-full h-48 md:h-80 object-cover rounded-lg" loading="lazy">
-            <figcaption class="text-xs text-slate-500 mt-1">Quelle Bild: AWS re:Invent 2026 Community Recap Kit (Agentic AI)</figcaption>
+            <figcaption class="img-source"><strong>Quelle:</strong> Frame CEO Keynote · AWS re:Invent 2026 Community Recap Kit (Agentic AI)</figcaption>
           </figure>
           <div class="md:col-span-3">
             <blockquote class="text-xl font-bold text-brand">„With AWS Greenlight, you can define and enforce rules that your agents can’t work their way around.“</blockquote>
@@ -321,7 +328,7 @@
         </ul>
         <figure class="mt-3">
           <img src="assets/ergo-gravity.png" alt="Vom Modell gebauter interaktiver Gravity-Simulator" class="w-full rounded-lg" loading="lazy">
-          <figcaption class="text-xs text-slate-400 mt-1">Quelle: <a href="https://aws.amazon.com/products/ergo/" class="text-brand">aws.amazon.com/products/ergo</a> — Beispiel-Output „Interactive gravity simulator“</figcaption>
+          <figcaption class="img-source"><strong>Quelle:</strong> AWS Marketing · <a href="https://aws.amazon.com/products/ergo/" class="text-brand">aws.amazon.com/products/ergo</a> · Illustration „Interactive gravity simulator“</figcaption>
         </figure>
         <p class="text-sm text-amber-300 mt-3">Achtung EU: Bedrock-Zugriff läuft aktuell über US- bzw. globales Routing.</p>
       </section>
@@ -399,13 +406,21 @@
       <section id="greenlight">
         <h2 class="text-brand text-xl font-bold mb-1">AWS Greenlight</h2>
         <p class="text-sm text-slate-400 mb-3">Preview · Plugin für Claude Code, Codex, Kiro</p>
+        <figure class="mb-3">
+          <img src="assets/greenlight-thumbnail.png" alt="AWS Greenlight" class="w-full rounded-lg" loading="lazy">
+          <figcaption class="img-source"><strong>Quelle:</strong> AWS Marketing · <a href="https://aws.amazon.com/greenlight/" class="text-brand">aws.amazon.com/greenlight</a></figcaption>
+        </figure>
         <ul class="text-base space-y-2 list-disc pl-5">
-          <li>Regeln stecken verteilt in Gesetzen, Prozessen und Köpfen — Greenlight <strong>entwirft sie</strong>, ihr prüft</li>
-          <li>Leitet sogar ungeschriebene Regeln aus dem Verhalten des Agenten ab</li>
-          <li>Findet <strong>Lücken und Widersprüche</strong> — auch gefährliche Rechte-Kombinationen</li>
-          <li>Durchsetzung <strong>außerhalb</strong> des Agenten: jede Aktion wird vorher deterministisch geprüft</li>
+          <li><strong>Nein — nicht nur System-Prompt.</strong> Prompt = weiche Anleitung, kein garantiertes Verhalten. Greenlight schreibt <strong>Policies</strong> (Sprache Dogwood) und prüft sie vor dem Einsatz mit <strong>automated reasoning</strong> (formale Logik, Lücken/Widersprüche)</li>
+          <li>LLM hilft beim <strong>Entwerfen</strong> aus Prozessen, AWS Context, euren Dokumenten und Agent-Traces — ihr genehmigt</li>
+          <li><strong>Erzwingung außerhalb des Agenten</strong> an Bedrock AgentCore Gateway oder Strands Box: jeder <strong>Tool-Call wird blockiert</strong>, bevor er läuft — der Agent kann Policies nicht „prompten“ oder umgehen</li>
+          <li>Start <strong>deny-by-default</strong>: nur freigegebene Tools und Netzwerkziele</li>
         </ul>
-        <p class="text-sm text-slate-400 mt-3">Beispiel: Service-Agent darf Erstattungen auslösen — aber nur nachdem alle Pflichtprüfungen gelaufen sind. Kein „bitte halte dich dran“ im Prompt.</p>
+        <figure class="mt-3">
+          <img src="assets/greenlight-howitworks.png" alt="Greenlight Simulation: Tool-Calls würden durch Policy verweigert" class="w-full rounded-lg" loading="lazy">
+          <figcaption class="img-source"><strong>Quelle:</strong> AWS Marketing · <a href="https://aws.amazon.com/greenlight/" class="text-brand">aws.amazon.com/greenlight</a> · UI-Screenshot Policy-Simulation</figcaption>
+        </figure>
+        <p class="text-sm text-slate-400 mt-2">Beispiel Erstattung &gt; 500 $: Policy verlangt Manager-Freigabe-Call <em>vorher</em> — Greenlight beweist, dass keine Tool-Kette das umgehen kann (FAQ: „Why can't I put my agent's rules in the system prompt?“).</p>
       </section>
 
       <section id="identity">
@@ -504,6 +519,19 @@
         </ol>
       </section>
 
+      <section id="bildquellen">
+        <h2 class="text-brand text-xl font-bold mb-3">Bildquellen (Übersicht)</h2>
+        <ul class="text-sm space-y-1.5 list-disc pl-5 text-slate-300">
+          <li><strong>Eigene Fotos</strong> (Blog, Expo): Martin Müller, re:Invent 2026</li>
+          <li><strong>Keynote-Frames:</strong> AWS re:Invent 2026 Community Recap Kit, Agentic-AI-Variante (Community-Lizenz)</li>
+          <li><strong>Ergo / Greenlight:</strong> AWS Marketing (<a href="https://aws.amazon.com/products/ergo/" class="text-brand">ergo</a>, <a href="https://aws.amazon.com/greenlight/" class="text-brand">greenlight</a>)</li>
+          <li><strong>Prowler-Dashboard:</strong> <a href="https://github.com/prowler-cloud/prowler" class="text-brand">prowler-cloud/prowler</a> Dokumentation</li>
+          <li><strong>Rechenzentrum:</strong> <a href="https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg" class="text-brand">Wikimedia Commons</a> · CC BY-SA 3.0</li>
+          <li><strong>Karten:</strong> © <a href="https://www.openstreetmap.org/copyright" class="text-brand">OpenStreetMap</a> · Leaflet</li>
+        </ul>
+        <p class="img-source mt-4">Jedes Bild im Deck hat zusätzlich eine Quellenzeile direkt unter dem Bild.</p>
+      </section>
+
       <section id="quellen" class="center-slide">
         <h2 class="text-brand text-xl font-bold">Quellen &amp; Tiefgang</h2>
         <p class="text-sm text-slate-300 mt-4">AWS Community re:Cap Kit · Variante Agentic AI<br>(nicht öffentlich teilen — nur Community)</p>
@@ -513,12 +541,12 @@
 
       <section id="foto-booth" class="photo-slide">
         <img src="assets/Dec_01_reInvent-2026_prowler-booth_01.jpeg" alt="Prowler Stand, Venetian Expo" loading="lazy">
-        <p class="caption">Expo · Partner-Stand (Prowler)</p>
+        <p class="caption img-source">Expo · Partner-Stand (Prowler)<br><strong>Quelle:</strong> Martin Müller · re:Invent 2026 · Venetian Expo</p>
       </section>
 
       <section id="foto-expo" class="photo-slide">
         <img src="assets/Dec_01_reInvent-2026_expo_aisle-1600-elastic-classmethod Large.jpeg" alt="Expo aisle" loading="lazy">
-        <p class="caption">Skala der Expo — ein Gang von vielen</p>
+        <p class="caption img-source">Skala der Expo — ein Gang von vielen<br><strong>Quelle:</strong> Martin Müller · re:Invent 2026 · Venetian Expo</p>
       </section>
 
       <section id="fragen" class="center-slide">
