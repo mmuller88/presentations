@@ -507,18 +507,26 @@
         </ul>
       </section>
 
-      <section id="registry">
+      <section id="registry" class="scroll-slide">
         <h2 class="text-brand text-xl font-bold mb-1">Agent Registry — Fleet View</h2>
-        <p class="text-sm text-slate-400 mb-3">Allgemein verfügbar</p>
-        <ul class="text-base space-y-2 list-disc pl-5">
-          <li><strong>Eine Übersicht aller Agenten</strong> im Unternehmen — mit Risiko-Signalen</li>
-          <li>Fehlverhalten? Agent per Klick in <strong>Quarantäne</strong>: Sitzungen beendet, neue blockiert</li>
-          <li>Steuert, welches Team welche Agenten überhaupt finden darf</li>
-        </ul>
-        <div class="bg-surface-light rounded-lg p-3 mt-3 text-sm">
-          <p class="font-bold text-brand mb-1">Schatten-IT &amp; Schatten-Agenten — was ist das?</p>
-          <p class="text-slate-300"><strong>Schatten-IT</strong> <span class="text-slate-400">(shadow IT)</span>: Mitarbeitende nutzen <em>Tools und Cloud ohne OK von IT/Sicherheit</em> — Dropbox, eigenes SaaS, API-Keys. Läuft, aber kein Inventar, keine Verträge, keine saubere Zugriffskontrolle.</p>
-          <p class="text-slate-300 mt-2"><strong>Schatten-Agenten</strong> <span class="text-slate-400">(shadow agents)</span>: dieselbe Idee mit KI — Teams deployen Agenten (Plugins, n8n, eigene Bots) <strong>ohne</strong> dass Security mitregiert. Registry soll das sichtbar machen und stoppen können.</p>
+        <p class="text-sm text-slate-400 mb-3">Allgemein verfügbar · Ziel: <strong>Schatten-Agenten</strong> sichtbar machen, nicht nur „offizielle“ Bots</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+          <div>
+            <ul class="text-base space-y-2 list-disc pl-5">
+              <li><strong>Eine Übersicht aller Agenten</strong> im Unternehmen — mit Risiko-Signalen</li>
+              <li>Fehlverhalten? Agent per Klick in <strong>Quarantäne</strong>: Sitzungen beendet, neue blockiert</li>
+              <li>Steuert, welches Team welche Agenten überhaupt finden darf</li>
+            </ul>
+            <div class="bg-surface-light rounded-lg p-3 mt-3 text-sm">
+              <p class="font-bold text-brand mb-1">Schatten-IT &amp; Schatten-Agenten — was ist das?</p>
+              <p class="text-slate-300"><strong>Schatten-IT</strong> <span class="text-slate-400">(shadow IT)</span>: Tools/Cloud ohne IT-Freigabe — kein Inventar, keine Verträge.</p>
+              <p class="text-slate-300 mt-2"><strong>Schatten-Agenten</strong> <span class="text-slate-400">(shadow agents)</span>: n8n-Flow, Browser-Plugin, eigener Bot mit API-Key — läuft, aber Security sieht ihn nicht. Registry = Inventar + Stop-Knopf.</p>
+            </div>
+          </div>
+          <figure>
+            <img src="assets/shadow-agent-funny.jpg" alt="Cartoon: Schatten-Agent versteckt sich hinter einer Büropflanze" class="w-full rounded-lg border border-slate-600 max-h-52 md:max-h-64 object-cover" loading="lazy">
+            <figcaption class="img-source"><strong>Quelle:</strong> KI-Illustration (Präsentation) · humorvolles Meme, kein AWS-Asset</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -592,6 +600,16 @@
           <li>DSGVO früh klären: Region (Frankfurt/Irland), Vertrag, wer sieht was</li>
           <li>Ausprobieren ohne AWS: Strands + Ollama lokal</li>
         </ul>
+        <div class="mt-4 border border-brand/40 rounded-lg p-3 bg-surface-light/60">
+          <p class="text-sm font-bold text-brand mb-1">Beispiel fürs Mindset — „Montags-Report Kunden“ (fiktiv)</p>
+          <p class="text-sm text-slate-300">GF fragt jeden Montag: <em>„Wie viele <strong>aktive</strong> Kunden haben wir — und wer ist diese Woche abgesprungen?“</em></p>
+          <ol class="text-sm text-slate-300 mt-2 space-y-1 list-decimal pl-5">
+            <li><strong>Ohne Setup:</strong> Kolleg:in baut in einer Stunde einen ChatGPT-Workflow mit Export aus Excel → Zahlen sehen plausibel aus, niemand weiß welche Definition von „aktiv“ gilt.</li>
+            <li><strong>Mit dem re:Invent-Stapel:</strong> <strong>Context</strong> legt fest: „aktiv“ = Kauf in 90 Tagen + Vertrag läuft · Agent nur per <strong>Registry</strong> · <strong>Greenlight</strong>: CRM lesen ja, Massen-Mail nein · Daten in <strong>eu-central-1</strong>.</li>
+            <li><strong>Erfolg messen:</strong> stimmt die Liste mit dem, was Controlling manuell prüft? Wie lange dauert’s? Was kostet der Lauf? — nicht: „hat der Bot schön geantwortet?“</li>
+          </ol>
+          <p class="text-xs text-slate-500 mt-2">Passt zu Kristin (Gesundheit): gleiche Logik bei Patientendaten — erst Definition + Grenzen, dann Automatisierung.</p>
+        </div>
       </section>
 
       <section id="takeaways">
@@ -616,6 +634,7 @@
           <li><strong>AWS-Regionen:</strong> Screenshot <a href="https://aws.amazon.com/about-aws/global-infrastructure/" class="text-brand">AWS Global Infrastructure</a> (Dez. 2026)</li>
           <li><strong>Campus-Karte:</strong> © <a href="https://www.openstreetmap.org/copyright" class="text-brand">OpenStreetMap</a> · Leaflet</li>
           <li><strong>Kiro:</strong> App-Icon von <a href="https://kiro.dev" class="text-brand">kiro.dev</a></li>
+          <li><strong>Schatten-Agent (Cartoon):</strong> KI-Illustration · Präsentation <code>shadow-agent-funny.jpg</code></li>
         </ul>
         <p class="img-source mt-4">Jedes Bild im Deck hat zusätzlich eine Quellenzeile direkt unter dem Bild.</p>
       </section>
