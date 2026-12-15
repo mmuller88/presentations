@@ -291,30 +291,6 @@
               <li>Beleg: Amazon Ergo erledigte Aufgaben 3,5× schneller und für 1/10 der Kosten von Opus 5.5 (AWS-eigene Tests)</li>
               <li>Für uns: Agenten am Ergebnis messen, nicht an Token-Preisen</li>
             </ul>
-            <div class="mt-3 border border-slate-600 rounded-lg p-2 text-sm bg-surface-light/50">
-              <p class="font-semibold text-slate-200 mb-1">Apache 2.0 — grob (Beispiel: Strands Harness)</p>
-              <p class="text-xs text-slate-500 mb-2">Keine Rechtsberatung · Details: <a href="https://www.apache.org/licenses/LICENSE-2.0" class="text-brand">apache.org/licenses/LICENSE-2.0</a></p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-300">
-                <div>
-                  <p class="text-brand text-xs font-bold uppercase mb-0.5">Erlaubt</p>
-                  <ul class="list-disc pl-4 space-y-0.5 text-xs">
-                    <li>Kommerziell nutzen &amp; weitergeben</li>
-                    <li>Ändern, forken, in eigene Produkte einbauen (auch proprietär)</li>
-                    <li>Quell- oder Binärform verteilen</li>
-                    <li>Begrenzte Patent-Lizenz von Mitwirkenden</li>
-                  </ul>
-                </div>
-                <div>
-                  <p class="text-amber-300 text-xs font-bold uppercase mb-0.5">Pflicht / nicht</p>
-                  <ul class="list-disc pl-4 space-y-0.5 text-xs">
-                    <li>Lizenz + Copyright-Hinweise beibehalten</li>
-                    <li>Geänderte Dateien: Änderungen kenntlich machen</li>
-                    <li>Keine Marken des Projekts ohne Erlaubnis</li>
-                    <li>Keine Garantie — Haftung des Lizenzgebers ausgeschlossen</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -406,6 +382,30 @@
           <li>Modell frei wählbar: Bedrock, Anthropic, OpenAI, Google, <strong>Ollama (lokal!)</strong></li>
           <li>Laut Team ~28&nbsp;% günstiger als andere Harnesses bei gleichen Modellen</li>
         </ul>
+        <div class="mt-3 border border-slate-600 rounded-lg p-2 text-sm bg-surface-light/50">
+          <p class="font-semibold text-slate-200 mb-1">Apache 2.0 — grob</p>
+          <p class="text-xs text-slate-500 mb-2">Keine Rechtsberatung · <a href="https://www.apache.org/licenses/LICENSE-2.0" class="text-brand">apache.org/licenses/LICENSE-2.0</a></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-300">
+            <div>
+              <p class="text-brand text-xs font-bold uppercase mb-0.5">Erlaubt</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-xs">
+                <li>Kommerziell nutzen &amp; weitergeben</li>
+                <li>Ändern, forken, in eigene Produkte einbauen (auch proprietär)</li>
+                <li>Quell- oder Binärform verteilen</li>
+                <li>Begrenzte Patent-Lizenz von Mitwirkenden</li>
+              </ul>
+            </div>
+            <div>
+              <p class="text-amber-300 text-xs font-bold uppercase mb-0.5">Pflicht / nicht</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-xs">
+                <li>Lizenz + Copyright-Hinweise beibehalten</li>
+                <li>Geänderte Dateien: Änderungen kenntlich machen</li>
+                <li>Keine Marken des Projekts ohne Erlaubnis</li>
+                <li>Keine Garantie — Haftung des Lizenzgebers ausgeschlossen</li>
+              </ul>
+            </div>
+          </div>
+        </div>
         <p class="text-sm text-slate-400 mt-3"><strong>AgentCore</strong> (AWS-Plattform für Agenten) betreibt Strands jetzt als Dienst — und kann Ergo mitten im Gespräch als Modell einwechseln.</p>
       </section>
 
@@ -528,8 +528,14 @@
       </section>
 
       <section id="kiro-crew">
-        <h2 class="text-brand text-xl font-bold mb-1">Kiro Crew fürs Team</h2>
-        <p class="text-sm text-slate-400 mb-3">Kiro = AWS-Coding-Assistent · Crew ist Open Source</p>
+        <div class="flex flex-wrap items-center gap-3 mb-2">
+          <img src="assets/kiro-icon.svg" alt="Kiro" class="h-14 w-14 rounded-2xl shrink-0" width="56" height="56" loading="lazy">
+          <div>
+            <h2 class="text-brand text-xl font-bold mb-0">Kiro Crew fürs Team</h2>
+            <p class="text-sm text-slate-400">Kiro = AWS-Coding-Assistent · Crew ist Open Source · <a href="https://kiro.dev" class="text-brand">kiro.dev</a></p>
+          </div>
+        </div>
+        <p class="img-source text-xs mb-3"><strong>Quelle Icon:</strong> <a href="https://kiro.dev" class="text-brand">kiro.dev</a></p>
         <ul class="text-base space-y-2 list-disc pl-5">
           <li>Ein <strong>gemeinsamer Agent</strong>, der die Arbeitsweise des Teams lernt</li>
           <li>Geteiltes Gedächtnis, Skills, Zeitpläne, Werkzeuge und Budget</li>
@@ -609,6 +615,7 @@
           <li><strong>Rechenzentrum:</strong> <a href="https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg" class="text-brand">Wikimedia Commons</a> · CC BY-SA 3.0</li>
           <li><strong>AWS-Regionen:</strong> Screenshot <a href="https://aws.amazon.com/about-aws/global-infrastructure/" class="text-brand">AWS Global Infrastructure</a> (Dez. 2026)</li>
           <li><strong>Campus-Karte:</strong> © <a href="https://www.openstreetmap.org/copyright" class="text-brand">OpenStreetMap</a> · Leaflet</li>
+          <li><strong>Kiro:</strong> App-Icon von <a href="https://kiro.dev" class="text-brand">kiro.dev</a></li>
         </ul>
         <p class="img-source mt-4">Jedes Bild im Deck hat zusätzlich eine Quellenzeile direkt unter dem Bild.</p>
       </section>
