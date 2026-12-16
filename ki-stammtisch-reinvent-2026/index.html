@@ -207,6 +207,31 @@
       .reveal .recap-grid { grid-template-columns: 1fr; }
       .reveal .recap-grid img { max-height: 22vh !important; }
     }
+    /* Desktop — 2× Schrift (≥769px; Handy unverändert) */
+    @media (min-width: 769px) {
+      .reveal {
+        font-size: clamp(32px, 4.4vw, 52px);
+      }
+      .reveal h1 { font-size: 3.1rem !important; line-height: 1.2 !important; }
+      .reveal h2 { font-size: 2.7rem !important; line-height: 1.25 !important; }
+      .reveal p,
+      .reveal li { font-size: 2.1rem !important; line-height: 1.4 !important; }
+      .reveal blockquote { font-size: 2rem !important; }
+      .reveal .slides section .text-xs { font-size: 1.5rem !important; }
+      .reveal .slides section .text-sm { font-size: 1.75rem !important; }
+      .reveal .slides section .text-base { font-size: 2rem !important; }
+      .reveal .slides section .text-lg { font-size: 2.25rem !important; }
+      .reveal .slides section .text-xl { font-size: 2.5rem !important; }
+      .reveal .slides section .text-2xl { font-size: 3rem !important; }
+      .reveal .slides section .text-3xl { font-size: 3.75rem !important; }
+      .reveal .slides section .text-4xl { font-size: 4.5rem !important; }
+      .reveal .slides section h2.text-xl { font-size: 2.5rem !important; }
+      .reveal .slides section.photo-slide p.caption { font-size: 1.5rem !important; }
+      .reveal .slides section.recap-visual p.caption { font-size: 1.7rem !important; }
+      .reveal figcaption.img-source,
+      .reveal p.img-source { font-size: 1.44rem !important; }
+      .reveal .slide-nav-hint { font-size: 1.5rem !important; }
+    }
   </style>
 </head>
 <body class="bg-surface text-slate-100 antialiased">
