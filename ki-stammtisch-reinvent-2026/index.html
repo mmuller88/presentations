@@ -22,14 +22,82 @@
     }
   </script>
   <style>
-    .reveal { font-size: clamp(18px, 2.8vw, 28px); }
+    .reveal { font-size: clamp(16px, 2.2vw, 26px); }
     .reveal .slides section {
       box-sizing: border-box;
-      padding: 0.5rem 1rem;
+      padding: 0.5rem 1rem 0.75rem;
       text-align: left;
       line-height: 1.45;
+      top: 0 !important;
+      overflow-x: hidden;
+      overflow-y: auto;
+      max-height: 100%;
+      overscroll-behavior: contain;
     }
-    .reveal .slides section.center-slide { text-align: center; }
+    .reveal .slides section.center-slide {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .reveal .slides section.photo-slide { overflow-y: hidden; }
+    .reveal .slides section.scroll-slide {
+      padding-bottom: 0.5rem;
+    }
+    @media (max-height: 860px) {
+      .reveal { font-size: clamp(14px, 1.85vw, 20px); }
+      .reveal .slides section {
+        padding: 0.4rem 0.85rem 0.6rem;
+      }
+      .reveal .slides section .text-base {
+        font-size: 0.95rem !important;
+        line-height: 1.4 !important;
+      }
+      .reveal .slides section .text-sm {
+        font-size: 0.85rem !important;
+        line-height: 1.38 !important;
+      }
+      .reveal .slides section .text-xs {
+        font-size: 0.78rem !important;
+      }
+      .reveal .slides section h2.text-xl {
+        font-size: 1.05rem !important;
+        margin-bottom: 0.35rem !important;
+      }
+      .reveal .slides section .space-y-2 > * + * {
+        margin-top: 0.3rem !important;
+      }
+      .reveal .slides section .space-y-3 > * + * {
+        margin-top: 0.4rem !important;
+      }
+      .reveal .slides section .mt-3 { margin-top: 0.45rem !important; }
+      .reveal .slides section .mt-4 { margin-top: 0.55rem !important; }
+      .reveal .slides section .mb-3 { margin-bottom: 0.45rem !important; }
+      .reveal .slides section img.h-56 { height: 9rem !important; }
+      .reveal .slides section.scroll-slide .rounded-lg.p-2 {
+        padding: 0.35rem 0.45rem !important;
+      }
+      .reveal #reinvent-map-root {
+        height: min(34vh, 260px);
+      }
+      .reveal .slides section.recap-visual img {
+        max-height: 40vh;
+      }
+    }
+    .reveal .slides section.scroll-slide .slide-scroll-hint {
+      display: none;
+      font-size: 0.7rem;
+      color: #64748b;
+      text-align: center;
+      margin-top: 0.35rem;
+      padding-top: 0.3rem;
+      border-top: 1px solid #334155;
+    }
+    @media (max-height: 860px) {
+      .reveal .slides section.scroll-slide .slide-scroll-hint {
+        display: block;
+      }
+    }
     .reveal .slides section.photo-slide { padding: 0; text-align: center; }
     .reveal .slides section.photo-slide img {
       max-height: 78vh;
@@ -224,7 +292,7 @@
         </div>
       </section>
 
-      <section id="aws-warum">
+      <section id="aws-warum" class="scroll-slide">
         <h2 class="text-brand text-xl font-bold mb-3">Warum mir AWS Spaß macht</h2>
         <p class="text-sm text-slate-400 mb-3">Persönlich — warum ich nach re:Invent noch gern auf der Plattform baue.</p>
         <ul class="text-base space-y-3 list-none pl-0">
@@ -434,9 +502,10 @@
           </div>
         </div>
         <p class="text-sm text-slate-400 mt-3"><strong>AgentCore</strong> (AWS-Plattform für Agenten) betreibt Strands jetzt als Dienst — und kann Ergo mitten im Gespräch als Modell einwechseln.</p>
+        <p class="slide-scroll-hint">Laptop: in der Folie scrollen · nächste Folie: ← →</p>
       </section>
 
-      <section id="claude-agents">
+      <section id="claude-agents" class="scroll-slide">
         <h2 class="text-brand text-xl font-bold mb-1">Claude Managed Agents</h2>
         <p class="text-sm text-slate-400 mb-3">Preview · keine Zusatzgebühr für den Managed-Agent-Dienst</p>
         <ul class="text-base space-y-2 list-disc pl-5">
@@ -580,7 +649,7 @@
         </ul>
       </section>
 
-      <section id="signup">
+      <section id="signup" class="scroll-slide">
         <h2 class="text-brand text-xl font-bold mb-1">AWS-Konto aus dem Coding-Agent</h2>
         <p class="text-sm text-slate-400 mb-3">Agentic account creation · re:Invent · „Sign up for AWS (new)“</p>
         <ul class="text-base space-y-2 list-disc pl-5">
@@ -636,7 +705,7 @@
         <p class="text-sm text-slate-400 mt-3">Muster überall: <strong>Agent schlägt vor, Mensch entscheidet.</strong></p>
       </section>
 
-      <section id="fuer-uns">
+      <section id="fuer-uns" class="scroll-slide">
         <h2 class="text-brand text-xl font-bold mb-3">Was heißt das für uns?</h2>
         <ul class="text-base space-y-2 list-disc pl-5">
           <li>Klein anfangen: <strong>ein Prozess</strong>, klares Erfolgskriterium (tasks, not tokens)</li>
@@ -746,19 +815,47 @@
       reinventMap.fitBounds(L.latLngBounds(REINVENT_PINS.map((p) => [p.lat, p.lon])).pad(0.2));
     }
 
-    const narrow = window.matchMedia('(max-width: 768px)').matches;
-    Reveal.initialize({
-      hash: true,
-      slideNumber: 'c/t',
-      width: narrow ? 390 : 1280,
-      height: narrow ? 700 : 720,
-      margin: narrow ? 0.06 : 0.04,
-      minScale: narrow ? 1 : 0.2,
-      maxScale: narrow ? 1 : 2.0,
-      mobileViewWidth: 768,
-      touch: true,
-      keyboard: true,
-      navigationMode: 'default',
+    function revealConfig() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const mobile = w < 768;
+      const short = h < 860;
+      return {
+        hash: true,
+        slideNumber: 'c/t',
+        width: mobile ? 390 : 1280,
+        height: mobile ? 700 : (short ? Math.max(580, Math.floor(h * 0.9)) : 720),
+        margin: mobile ? 0.06 : (short ? 0.02 : 0.04),
+        minScale: mobile ? 1 : 0.15,
+        maxScale: mobile ? 1 : 1,
+        center: mobile,
+        mobileViewWidth: 768,
+        touch: true,
+        keyboard: true,
+        navigationMode: 'default',
+      };
+    }
+
+    Reveal.initialize(revealConfig()).then(() => Reveal.layout());
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const mobile = window.innerWidth < 768;
+        const wasMobile = Reveal.getConfig().width < 500;
+        if (mobile !== wasMobile) {
+          location.reload();
+          return;
+        }
+        Reveal.configure({
+          height: revealConfig().height,
+          margin: revealConfig().margin,
+          center: revealConfig().center,
+        });
+        Reveal.layout();
+        reinventMap?.invalidateSize();
+      }, 200);
     });
 
     function refreshMapIfCampus(slide) {
