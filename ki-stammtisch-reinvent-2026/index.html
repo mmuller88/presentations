@@ -377,9 +377,32 @@
         <p class="text-sm text-amber-300 mt-3">Achtung EU: Bedrock-Zugriff läuft aktuell über US- bzw. globales Routing.</p>
       </section>
 
-      <section id="strands">
+      <section id="strands" class="scroll-slide">
         <h2 class="text-brand text-xl font-bold mb-1">Strands Harness</h2>
         <p class="text-sm text-slate-400 mb-3">Open Source (Apache 2.0) · auf der Bühne gezeigt</p>
+        <div class="mb-3 border border-slate-600 rounded-lg p-2 bg-surface-light/50">
+          <p class="text-sm font-semibold text-slate-200 mb-1">Harness bauen: LangChain vs. Strands</p>
+          <p class="text-xs text-slate-500 mb-2">Grob — beides Open Source, unterschiedliche Rolle im Stack</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-300">
+            <div>
+              <p class="text-slate-100 font-bold text-xs uppercase mb-0.5">LangChain (+ LangGraph)</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-xs">
+                <li><strong>Toolkit:</strong> Chains, Tools, Memory, Graph — du designst Schleife &amp; Ops</li>
+                <li>Riesiges Ökosystem, viele Adapter, Community-Patterns</li>
+                <li>Max. Flexibilität — mehr Glue-Code, Versions-/API-Churn einkalkulieren</li>
+              </ul>
+            </div>
+            <div>
+              <p class="text-brand font-bold text-xs uppercase mb-0.5">Strands</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-xs">
+                <li><strong>Fertiger Harness:</strong> Plan → Tool → prüfen, Shell/Dateien/Web, Skills, Subagents — out of the box</li>
+                <li>Opinionated: schneller zum laufenden Agenten, weniger „Framework legen“</li>
+                <li>Pfad zu <strong>AgentCore</strong>; Modell tauschbar (Bedrock, APIs, Ollama)</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 mt-2">Merksatz: <strong>LangChain</strong> = Baukasten für <em>deinen</em> Harness · <strong>Strands</strong> = Harness, den du erweiterst und betreibst.</p>
+        </div>
         <ul class="text-base space-y-2 list-disc pl-5">
           <li>Ein <strong>fertiger Agent</strong> zum Auspacken: Shell, Dateien, Web, Gedächtnis, Skills, Hilfs-Agenten für Teilaufgaben</li>
           <li>Eine Zeile Python oder TypeScript — läuft lokal oder in jedem Container</li>
