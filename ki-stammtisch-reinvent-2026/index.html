@@ -379,32 +379,32 @@
 
       <section id="strands" class="scroll-slide">
         <h2 class="text-brand text-xl font-bold mb-1">Strands Harness</h2>
-        <p class="text-sm text-slate-400 mb-3">Open Source (Apache 2.0) · auf der Bühne gezeigt</p>
+        <p class="text-sm text-slate-400 mb-3">Open Source (Apache 2.0) · re:Invent 2025 · SDK + <strong>Harness</strong>-Layer</p>
         <div class="mb-3 border border-slate-600 rounded-lg p-2 bg-surface-light/50">
-          <p class="text-sm font-semibold text-slate-200 mb-1">Harness bauen: LangChain vs. Strands</p>
-          <p class="text-xs text-slate-500 mb-2">Grob — beides Open Source, unterschiedliche Rolle im Stack</p>
+          <p class="text-sm font-semibold text-slate-200 mb-1">LangChain vs. Strands — nicht „fertig vs. Toolkit“</p>
+          <p class="text-xs text-slate-500 mb-2">Beide: Agenten in Code bauen · Strands = <strong>Agents SDK</strong> (Bausteine) <em>und</em> optional <code class="text-brand">create_harness()</code> (Defaults)</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-300">
             <div>
               <p class="text-slate-100 font-bold text-xs uppercase mb-0.5">LangChain (+ LangGraph)</p>
               <ul class="list-disc pl-4 space-y-0.5 text-xs">
-                <li><strong>Toolkit:</strong> Chains, Tools, Memory, Graph — du designst Schleife &amp; Ops</li>
-                <li>Riesiges Ökosystem, viele Adapter, Community-Patterns</li>
-                <li>Max. Flexibilität — mehr Glue-Code, Versions-/API-Churn einkalkulieren</li>
+                <li>Toolkit: Graph, Tools, Memory — Schleife &amp; Orchestrierung selbst legen</li>
+                <li>Riesiges Community-Ökosystem, viele Adapter</li>
+                <li>Vendor-neutral, länger etabliert — Glue &amp; API-Wandel einkalkulieren</li>
               </ul>
             </div>
             <div>
-              <p class="text-brand font-bold text-xs uppercase mb-0.5">Strands</p>
+              <p class="text-brand font-bold text-xs uppercase mb-0.5">Strands (SDK + Harness)</p>
               <ul class="list-disc pl-4 space-y-0.5 text-xs">
-                <li><strong>Fertiger Harness:</strong> Plan → Tool → prüfen, Shell/Dateien/Web, Skills, Subagents — out of the box</li>
-                <li>Opinionated: schneller zum laufenden Agenten, weniger „Framework legen“</li>
-                <li>Pfad zu <strong>AgentCore</strong>; Modell tauschbar (Bedrock, APIs, Ollama)</li>
+                <li><strong>SDK:</strong> Model-Loop, Tools, Hooks, MCP, Plugins — auch voll anpassbar</li>
+                <li><strong>Harness:</strong> Builtin-Tools (Shell, Dateien, Web, Subagents …), getestete Defaults — Ergebnis ist normaler <code class="text-brand">Agent</code>, alles überschreibbar</li>
+                <li>AWS-Story, <strong>AgentCore</strong>; Modell/provider-flexibel (Bedrock, APIs, Ollama)</li>
               </ul>
             </div>
           </div>
-          <p class="text-xs text-slate-400 mt-2">Merksatz: <strong>LangChain</strong> = Baukasten für <em>deinen</em> Harness · <strong>Strands</strong> = Harness, den du erweiterst und betreibst.</p>
+          <p class="text-xs text-slate-400 mt-2">Merksatz: <strong>LangChain</strong> = breites 3rd-party-Ökosystem · <strong>Strands Harness</strong> = schneller Start <em>auf demselben</em> SDK — kein geschlossener Kasten.</p>
         </div>
         <ul class="text-base space-y-2 list-disc pl-5">
-          <li>Ein <strong>fertiger Agent</strong> zum Auspacken: Shell, Dateien, Web, Gedächtnis, Skills, Hilfs-Agenten für Teilaufgaben</li>
+          <li><strong>Harness</strong> in wenigen Zeilen: Built-ins + eigene Instructions/Tools/MCP — oder direkt am SDK, wenn du Loop/Form selbst brauchst</li>
           <li>Eine Zeile Python oder TypeScript — läuft lokal oder in jedem Container</li>
           <li>Modell frei wählbar: Bedrock, Anthropic, OpenAI, Google, <strong>Ollama (lokal!)</strong></li>
           <li>Laut Team ~28&nbsp;% günstiger als andere Harnesses bei gleichen Modellen</li>
