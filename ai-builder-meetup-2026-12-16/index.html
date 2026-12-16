@@ -298,39 +298,41 @@
         max-height: min(36vh, 200px);
       }
     }
-    /* Desktop — 2× Schrift (≥769px; Handy unverändert) */
+    /* Desktop — große Schrift, fluid (≈1.3–2×; Handy unverändert) */
     @media (min-width: 769px) {
       .reveal .slides section {
-        font-size: 2.2rem;
+        font-size: clamp(20px, calc(0.65vw + 1.05vh + 8px), 50px);
       }
-      .reveal h2 {
-        font-size: 1.9rem !important;
-      }
-      .reveal h3 {
-        font-size: 3.5rem !important;
-      }
+      .reveal h2 { font-size: 0.88em !important; }
+      .reveal h3 { font-size: 1.55em !important; }
       .reveal p,
-      .reveal li {
-        font-size: 2.2rem !important;
-      }
-      .reveal .slides section .text-xs { font-size: 1.5rem !important; }
-      .reveal .slides section .text-sm { font-size: 1.75rem !important; }
-      .reveal .slides section .text-base { font-size: 2rem !important; }
-      .reveal .slides section .text-lg { font-size: 2.25rem !important; }
-      .reveal .slides section .text-xl { font-size: 2.5rem !important; }
-      .reveal .slides section .event-copy {
-        font-size: 1.9rem !important;
-      }
-      .reveal .slides section .host-card .qr-code-host {
-        display: block;
-      }
-      .reveal .slides section#1-titel .title-copy p {
-        font-size: 1.75rem !important;
-      }
+      .reveal li { font-size: 1em !important; }
+      .reveal .slides section .text-xs { font-size: 0.78em !important; }
+      .reveal .slides section .text-sm { font-size: 0.88em !important; }
+      .reveal .slides section .text-base { font-size: 1em !important; }
+      .reveal .slides section .text-lg { font-size: 1.12em !important; }
+      .reveal .slides section .text-xl { font-size: 1.22em !important; }
+      .reveal .slides section .event-copy { font-size: 0.95em !important; }
+      .reveal .slides section .host-card .qr-code-host { display: block; }
+      .reveal .slides section#1-titel .title-copy p { font-size: 0.92em !important; }
       .reveal .slides section#1-titel .qr-code {
-        width: 9rem;
-        height: 9rem;
+        width: clamp(7rem, 12vh, 9.5rem);
+        height: clamp(7rem, 12vh, 9.5rem);
       }
+    }
+    @media (min-width: 769px) and (min-height: 920px) {
+      .reveal .slides section {
+        font-size: clamp(28px, calc(0.75vw + 1.15vh + 10px), 52px);
+      }
+    }
+    @media (min-width: 769px) and (max-height: 860px) {
+      .reveal .slides section {
+        font-size: clamp(18px, calc(0.55vw + 0.9vh + 6px), 38px);
+      }
+      .reveal h3 { font-size: 1.4em !important; }
+      .reveal .slides section .title-hero { max-height: min(34vh, 240px); }
+      .reveal .slides section#1-titel .title-hero { max-height: 200px; }
+      .reveal .slides section .event-poster { max-height: min(14vh, 7rem); }
     }
   </style>
 </head>
@@ -680,13 +682,16 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
   <script>
     function revealConfig() {
-      const mobile = window.innerWidth < 768;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const mobile = w < 768;
+      const short = h < 860;
       return {
         hash: true,
         slideNumber: 'c/t',
         width: mobile ? 390 : 1280,
-        height: mobile ? 700 : 720,
-        margin: mobile ? 0.02 : 0.06,
+        height: mobile ? 700 : (short ? Math.max(580, Math.floor(h * 0.92)) : 720),
+        margin: mobile ? 0.02 : (short ? 0.02 : 0.04),
         minScale: 0.15,
         maxScale: mobile ? 1.15 : 1,
         center: false,
@@ -710,6 +715,10 @@
           location.reload();
           return;
         }
+        Reveal.configure({
+          height: revealConfig().height,
+          margin: revealConfig().margin,
+        });
         Reveal.layout();
       }, 200);
     });
