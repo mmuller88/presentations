@@ -581,13 +581,31 @@
       </section>
 
       <section id="signup">
-        <h2 class="text-brand text-xl font-bold mb-3">AWS-Konto direkt aus dem Coding-Agent</h2>
+        <h2 class="text-brand text-xl font-bold mb-1">AWS-Konto aus dem Coding-Agent</h2>
+        <p class="text-sm text-slate-400 mb-3">Agentic account creation · re:Invent · „Sign up for AWS (new)“</p>
         <ul class="text-base space-y-2 list-disc pl-5">
-          <li>Bisher: in Cursor/Claude Code erst manuell Konto anlegen, Zugangsdaten einrichten — Einstiegshürde</li>
-          <li>Jetzt: Browser öffnet sich, Anmeldung, <strong>kurzlebige Zugangsdaten</strong> gehen zurück an den Agenten</li>
-          <li>Erstes Projekt ist vorkonfiguriert — der Agent kann sofort deployen</li>
+          <li><strong>Früher:</strong> Idee im Agent → Tab zu aws.amazon.com → Konto, Keys/SSO, Region — Flow tot</li>
+          <li><strong>Jetzt:</strong> Agent/CLI startet <code class="text-brand">aws signup</code> (oder Toolkit → Login) → <strong>Browser</strong> für dich · Agent wartet</li>
         </ul>
-        <p class="text-sm text-slate-400 mt-3">Zeigt die Richtung: der Agent wird zum Haupt-Nutzer der Cloud, nicht der Mensch in der Konsole.</p>
+        <div class="mt-3 border border-slate-600 rounded-lg p-2 text-sm bg-surface-light/50">
+          <p class="font-semibold text-slate-200 mb-1">Ablauf (du + Agent)</p>
+          <ol class="text-xs text-slate-300 list-decimal pl-4 space-y-1">
+            <li>Harness (Cursor, Claude Code, …) + <strong>AWS Agent Toolkit</strong> / MCP — Agent führt CLI aus</li>
+            <li>Browser: Sign-up („neue AWS Experience“) · E-Mail/Social, Verifikation — <strong>du</strong> als Mensch</li>
+            <li>Neues <strong>Projekt</strong> wählen → <strong>kurzlebige Console-Creds</strong> landen im CLI-Profil (kein Access-Key-Pair ins Repo)</li>
+            <li>Home-Region, IAM-Rollen-Manager schon da → Agent kann <code class="text-brand">sts</code> / Deploy versuchen</li>
+          </ol>
+        </div>
+        <div class="mt-3 border-l-2 border-brand pl-3">
+          <p class="text-sm font-semibold text-slate-200 mb-1">Warum nützlich?</p>
+          <ul class="text-sm space-y-1 list-disc pl-5 text-slate-300">
+            <li><strong>Idea → App</strong> ohne Credential-Detour — passt zu „Agent als Hauptnutzer der Cloud“</li>
+            <li><strong>Sicherer Default:</strong> temporäre Creds, Refresh — nicht „Key in .env für immer“</li>
+            <li><strong>Onboarding:</strong> Einsteiger:innen/Hackathon — Agent bleibt im Chat, AWS kommt zu dir</li>
+            <li><strong>Grenze:</strong> Kein Auto-Sign-up ohne Mensch · Zahlung/Compliance weiter im Browser</li>
+          </ul>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">Profis mit „advanced“ Multi-Account/Enterprise-Setup: oft weiter SSO — das ist ein anderer Pfad.</p>
       </section>
 
       <section id="sektion-ops" class="center-slide">
